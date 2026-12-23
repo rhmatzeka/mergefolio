@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import worker, {sync} from './worker.mjs'
+import worker, {sync, readSnapshot} from './worker.mjs'
 
 function item(number, state='open', merged_at=null) {
   return {number, title:'PR '+number, user:{login:'rhmatzeka'}, state,
@@ -36,4 +36,14 @@ test('GitHub errors and partial pages never replace the cached snapshot', async(
     Response.json({total_count:0,items:[]})
   ]) await assert.rejects(sync(env,async()=>response))
   assert.equal(writes,0)
+})
+
+test('a delayed schedule triggers recovery and still serves stale data on error', async()=>{
+  const cached=JSON.stringify({synced:'2020-01-01T00:00:00Z',rows:[item(1)]})
+  const env={MERGES:{get:()=>cached}}
+  let calls=0
+  const error=async()=>{ calls++; throw Error('offline') }
+  assert.equal(await readSnapshot(env,error),cached)
+  assert.equal(await readSnapshot(env,error),cached)
+  assert.equal(calls,1)
 })
