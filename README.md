@@ -2,7 +2,7 @@
 
 Track your public pull requests across other people's repositories. Set a merge goal, find open work and export a searchable HTML portfolio that works offline.
 
-[Explore the portfolio](https://rhmatzeka.github.io/mergefolio/) · [Try the Solidity bytecode demo](https://rhmatzeka.github.io/mergefolio/slots.html)
+[Explore the portfolio](https://mergefolio.rahmateka.my.id/) · [Try the Solidity bytecode demo](https://mergefolio.rahmateka.my.id/slots.html)
 
 ## Use the CLI
 
@@ -38,3 +38,5 @@ python3 mergefolio.py rhmatzeka --exclude ruddypp/slb --demo --html docs/index.h
 ```
 
 The second command refreshes the published example while retaining its link to the adjacent bytecode demo.
+
+The live example uses Cloudflare Workers static assets. From the repository root, the site owner runs `npx wrangler deploy` after refreshing the snapshot. Forks should change the Worker name and route in `wrangler.jsonc` before deploying.
