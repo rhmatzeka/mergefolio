@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Byte offsets · Mergefolio</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ee;color:#163d34;margin:40px auto;padding:0 5%;max-width:920px;font:16px/1.5 system-ui}
+a{color:inherit}h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.05em;line-height:1.1}
+textarea,button,select{font:inherit;border:1px solid #abc1b9;padding:10px;border-radius:12px;max-width:100%}
+textarea{width:100%;height:136px;display:block;margin:10px 0;font:14px/1.5 monospace}
+button{cursor:pointer;background:#c2fa75;color:#163d34}select{margin:8px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#103831;color:#e9f9ea;border-radius:16px;padding:20px;font:15px/2 monospace}
+mark{background:#c2fa75;border-radius:3px}small{display:block}output{display:block;font-weight:600}
+</style>
+<a href="./index.html">← Mergefolio</a>
+<h1>Where does the address go?</h1>
+<p>Inspect a library’s runtime bytecode. The green bytes mark every deployment address range reported by the compiler. Counting starts at zero.</p>
+<label>Standard JSON output or a deployedBytecode object<textarea spellcheck="false" id="src"></textarea></label>
+<button id="sample">Load Solar 0.3.1 example</button> <select aria-label="Contract" id="contracts"></select>
+<pre id="bytes"></pre>
+<output id="result" aria-live="polite"></output>
+<p>The example compiles <a href="library.json">Counts.sol</a> for Cancun with 200 optimizer runs. Its address begins at byte 16. Other builds can place it elsewhere.</p>
+<small>Everything stays in this browser. Only explicit library_deploy_address entries are highlighted. An absent entry gives no information about the address location.</small>
+<script>
+const source=document.querySelector('#src'),list=document.querySelector('select'),bytes=document.querySelector('pre'),result=document.querySelector('output')
+let entries=[]
+function draw(){
+ bytes.replaceChildren()
+ try{
+  const data=entries[list.selectedIndex][1]
+  const hex=data.object.replace(/^0x/i,'')
+  if(!/^[0-9a-f]+$/i.test(hex)||hex.length%2||hex.length>200000)throw Error()
+  const ranges=data.immutableReferences?.library_deploy_address??[]
+  if(!Array.isArray(ranges))throw Error()
+  const parts=document.createDocumentFragment(),labels=[]
+  let cursor=0
+  for(const {start,length} of ranges.slice().sort((a,b)=>a.start-b.start)){
+   if(!Number.isSafeInteger(start)||length!==20||start<cursor||start+length>hex.length/2)throw Error()
+   const mark=document.createElement('mark')
+   mark.textContent=hex.slice(2*start,2*(start+length))
+   parts.append(hex.slice(2*cursor,2*start),mark)
+   cursor=start+length
+   labels.push(start+'–'+(cursor-1))
+  }
+  bytes.append(parts,hex.slice(2*cursor))
+  result.textContent=hex.length/2+' bytes · '+(labels.length?'Address bytes '+labels.join(', '):'No library address ranges reported')
+ }catch{result.textContent='Check the runtime hex and the 20-byte address ranges.'}
+}
+function load(){
+ list.replaceChildren()
+ bytes.replaceChildren()
+ try{
+  const data=JSON.parse(source.value)
+  entries=data.contracts?Object.entries(data.contracts).flatMap(([file,items])=>
+   Object.entries(items).map(([name,c])=>[file+' / '+name,c.evm?.deployedBytecode]).filter(x=>x[1]?.object))
+   :[['Runtime',data.evm?.deployedBytecode??data.deployedBytecode??data]]
+  if(!entries.length)throw Error()
+  for(const [name] of entries)list.add(new Option(name))
+  draw()
+ }catch{result.textContent='Paste JSON containing deployed runtime bytecode.'}
+}
+source.oninput=load
+list.onchange=draw
+document.querySelector('button').onclick=()=>{source.value=JSON.stringify({"object": "5f3560e01c8063aecf33e903604357730000000000000000000000000000000000000000301460435760443610604357600435805460243581019081106047579055005b5f5ffd5b6011602052634e487b715f526024601cfdfea2646970667358221220c558fef5c62561d1289aec00fc16bca95cad652ee23f55c3dc8c97b11238321865736f6c6172430003010034", "immutableReferences": {"library_deploy_address": [{"start": 16, "length": 20}]}},null,2);load()}
+document.querySelector('button').click()
+</script></html>

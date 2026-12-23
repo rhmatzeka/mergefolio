@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@user@@ · Mergefolio</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ee;color:#162e29;margin:0 auto;padding:4vw 5%;max-width:1030px;font:16px system-ui}
+header,nav,a,section{display:flex;align-items:center;gap:14px}header,section{justify-content:space-between}
+header,small,time,i,footer{font:13px monospace}header{padding-bottom:18px;border-bottom:1px solid}
+b{font-size:19px;letter-spacing:-1px}b:before{content:"↱";background:#c2fa75;padding:4px 6px;margin-right:9px}
+section{margin:32px 0;background:#103831;color:white;padding:5%;border-radius:16px;flex-wrap:wrap}
+h1{font-size:clamp(24px,5vw,49px);letter-spacing:-.05em;margin:8px 0}
+em{color:#c2fa75;font: bold clamp(30px,7vw,66px) monospace}
+progress{width:100%;accent-color:#c2fa75;height:16px}
+nav{flex-wrap:wrap;margin:28px 0;gap:8px}
+button,input{background:transparent;font:inherit;color:inherit;border:1px solid #abc1b9;border-radius:22px;padding:9px 15px}
+button{cursor:pointer}button[aria-pressed=true]{background:#163d34;color:white}input{flex:1;min-width:140px}
+a{border-top:1px solid #ced6cc;padding:18px 4px;color:inherit;text-decoration:none}
+a:hover{background:#e8eddf}span{flex:1;overflow-wrap:anywhere}strong{display:block;margin-top:5px}
+small,time,footer{color:#49655d}i{background:#e2e3df;padding:5px 9px;border-radius:6px}
+[data-status=MERGED] i{background:#e4dafa;color:#533481}[data-status=OPEN] i{background:#cdf8bf}
+[hidden]{display:none}footer{padding:2em 0;line-height:1.7}
+@media(max-width:600px){time{display:none}nav input{flex-basis:100%}header{font-size:11px}button{font-size:14px;padding:8px 12px}}
+</style>
+<header><b>Mergefolio</b> PUBLIC PRs / @@today@@</header>
+<section><div>&#64;@@user@@<h1>Road to @@goal@@</h1>@@opened@@ open · @@repos@@ repositories</div>
+<div><em>@@merged@@</em> merged</div>
+<progress aria-label="Merged pull requests" max="@@goal@@" value="@@merged@@"></progress></section>
+<nav aria-label="Filters"><button aria-pressed="true">All</button><button aria-pressed="false">Merged</button><button aria-pressed="false">Open</button><button aria-pressed="false">Closed</button><button aria-pressed="false" id="web">Web3</button>
+<input type="search" aria-label="Search contributions" placeholder="Search projects or titles"></nav>
+<p aria-live="polite"></p><main>@@items@@</main>
+<footer>@@demo@@Public GitHub pull requests · Excludes @@excluded@@<br>Dates show merge or latest update. Web3 uses a curated list of organizations.</footer>
+<script>
+const buttons=[...document.querySelectorAll('button')], input=document.querySelector('input')
+let status='ALL',webOnly=false
+function update(){
+ let count=0
+ for(const row of document.querySelectorAll("main a")){
+  row.hidden=(status!=='ALL' && row.dataset.status!==status) ||
+    (webOnly && row.dataset.web!=='1') || !row.textContent.toLowerCase().includes(input.value.trim().toLowerCase())
+  if(!row.hidden)count++
+ }
+ document.querySelector('p').textContent=count?count+' pull request'+(count===1?'':'s'):'No matches. Try another search or filter.'
+}
+for(const button of buttons)button.onclick=()=>{
+ if(button.id==='web')webOnly=!webOnly
+ else status=button.textContent.toUpperCase()
+ for(const b of buttons)b.setAttribute('aria-pressed',b.id==='web'?webOnly:b.textContent.toUpperCase()===status)
+ update()
+}
+input.oninput=update
+update()
+</script></html>
