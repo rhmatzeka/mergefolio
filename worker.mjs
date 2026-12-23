@@ -35,13 +35,30 @@ export async function sync(env, request = fetch) {
   return snapshot
 }
 
+// Limit recovery requests within each Worker isolate if the scheduler is delayed.
+let retryAfter = 0
+export async function readSnapshot(env, request = fetch) {
+  const cached = await env.MERGES.get(key)
+  if (!cached) return sync(env, request)
+  const now = Date.now()
+  if (now - Date.parse(JSON.parse(cached).synced) > 360000 && now >= retryAfter) {
+    retryAfter = now + 60000
+    try {
+      return await sync(env, request)
+    } catch {
+      // Keep serving the last complete snapshot during rate limits or outages.
+    }
+  }
+  return cached
+}
+
 export default {
   async scheduled(event, env) {
     await sync(env)
   },
   async fetch(request, env) {
     if (new URL(request.url).pathname !== '/api/pulls') return new Response(null, {status:404})
-    const body = await env.MERGES.get(key) || await sync(env)
+    const body = await readSnapshot(env)
     return new Response(body, {headers:{
       'Content-Type':'application/json; charset=utf-8',
       'Cache-Control':'public, max-age=30, stale-if-error=86400'

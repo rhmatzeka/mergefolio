@@ -8,7 +8,7 @@ Track your public pull requests across other people's repositories. Set a merge 
 
 The live site checks public GitHub PRs every five minutes using a Cloudflare Worker. The browser checks the cached result every minute while visible and when the tab reopens. GitHub indexing, scheduled job timing and cache propagation can add delay. The sync time uses the viewer’s local timezone.
 
-The last complete result stays in Workers KV if GitHub returns errors or incomplete results. The bundled HTML snapshot is available when the API cannot be reached. Search and Web3 filters stay active during updates.
+If the snapshot is over six minutes old, a dashboard request also attempts a refresh. The last complete result stays in Workers KV if GitHub returns errors or incomplete results. The bundled HTML snapshot is available when the API cannot be reached. Search and Web3 filters stay active during updates.
 
 ## Use the CLI
 
