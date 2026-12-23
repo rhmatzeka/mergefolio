@@ -33,3 +33,12 @@ class Tests(TestCase):
 
     def test_empty(self):
         self.assertIn("value=\"0\"", m.report("user", [], 100, set(), []))
+
+    def test_goal_and_navigation(self):
+        pr = dict(repo="ethereum/demo", title="Example", number=1, state="MERGED",
+                  mergedAt="2026-12-12", url="https://github.com/ethereum/demo/pull/1")
+        html = m.report("user", [pr], 2, {"ethereum"}, [], demo=True)
+        self.assertIn("<strong>50%</strong>", html)
+        self.assertIn('href="./slots.html"', html)
+        self.assertNotIn("@@", html)
+        self.assertNotIn('href="./slots.html"', m.report("user", [], 100, set(), []))

@@ -53,13 +53,25 @@ def report(user, rows, goal, web3, excluded, demo=False):
         repo = p["repo"]
         tag = repo.lower().split("/")[0] in web3
         stamp = (p["mergedAt"] or p["updatedAt"])[:10]
-        items.append(f"""<a href="{escape(p['url'])}" data-status="{p['state']}" data-web="{int(tag)}">
-        <span><small>{escape(repo)} #{p['number']} {' · WEB3' if tag else ''}</small>
-        <strong>{escape(p['title'])}</strong></span><i>{p['state'].title()}</i><time>{stamp}</time></a>""")
-    link = '<a href="./slots.html">Web3 demo · Inspect a Solidity library’s runtime bytecode →</a>' if demo else ""
-    replacements = dict(demo=link, user=user, goal=str(goal), merged=str(merged), opened=str(counts["OPEN"]),
-                        repos=str(len({p["repo"] for p in rows})), today=date.today().isoformat(),
-                        excluded=escape(", ".join([user+"/*", *excluded])), items="".join(items))
+        owner = escape(repo.split("/")[0])
+        state = p["state"]
+        badge = '<span class="tag">Web3</span>' if tag else ""
+        items.append(f"""<a href="{escape(p['url'])}" data-status="{state}" data-web="{int(tag)}">
+  <span class="avatar" aria-hidden="true">{escape(repo[0].upper())}<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/{owner}.png?size=80"></span>
+  <span class="summary"><strong>{escape(p['title'])}</strong>
+    <span class="meta">{escape(repo)} <span>#{p['number']}</span> {badge}</span>
+  </span>
+  <span class="badge"><svg><use href="#{state}"/></svg>{state.title()}</span>
+  <time datetime="{stamp}">{date.fromisoformat(stamp).strftime("%b %d, %Y")}</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a>""")
+    link = ('<a class="demo" href="./slots.html"><svg><use href="#cube"/></svg>'
+            'Web3 demo<svg><use href="#out"/></svg></a>') if demo else ""
+    replacements = dict(
+        demo=link, user=user, goal=str(goal), merged=str(merged), opened=str(counts["OPEN"]),
+        closed=str(counts["CLOSED"]), total=str(len(rows)), percent=str(min(100, merged * 100 // goal)),
+        repos=str(len({p["repo"] for p in rows})), today=date.today().strftime("%b %d, %Y"),
+        excluded=escape(", ".join([user+"/*", *excluded])), items="".join(items))
     template = Path(__file__).with_name("report.html").read_text()
     return re.sub(r"@@(\w+)@@", lambda m: replacements[m[1]], template)
 

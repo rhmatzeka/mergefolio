@@ -1,51 +1,274 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23205bea'/%3E%3Cg stroke='white' stroke-width='2' fill='none'%3E%3Cpath d='M10 10v12M10 10q1 9 10 9'/%3E%3Ccircle cx='10' cy='7' r='3'/%3E%3Ccircle cx='10' cy='25' r='3'/%3E%3Ccircle cx='23' cy='19' r='3'/%3E%3C/g%3E%3C/svg%3E">
 <title>@@user@@ · Mergefolio</title>
 <style>
-*{box-sizing:border-box}body{background:#f5f5ee;color:#162e29;margin:0 auto;padding:4vw 5%;max-width:1030px;font:16px system-ui}
-header,nav,a,section{display:flex;align-items:center;gap:14px}header,section{justify-content:space-between}
-header,small,time,i,footer{font:13px monospace}header{padding-bottom:18px;border-bottom:1px solid}
-b{font-size:19px;letter-spacing:-1px}b:before{content:"↱";background:#c2fa75;padding:4px 6px;margin-right:9px}
-section{margin:32px 0;background:#103831;color:white;padding:5%;border-radius:16px;flex-wrap:wrap}
-h1{font-size:clamp(24px,5vw,49px);letter-spacing:-.05em;margin:8px 0}
-em{color:#c2fa75;font: bold clamp(30px,7vw,66px) monospace}
-progress{width:100%;accent-color:#c2fa75;height:16px}
-nav{flex-wrap:wrap;margin:28px 0;gap:8px}
-button,input{background:transparent;font:inherit;color:inherit;border:1px solid #abc1b9;border-radius:22px;padding:9px 15px}
-button{cursor:pointer}button[aria-pressed=true]{background:#163d34;color:white}input{flex:1;min-width:140px}
-a{border-top:1px solid #ced6cc;padding:18px 4px;color:inherit;text-decoration:none}
-a:hover{background:#e8eddf}span{flex:1;overflow-wrap:anywhere}strong{display:block;margin-top:5px}
-small,time,footer{color:#49655d}i{background:#e2e3df;padding:5px 9px;border-radius:6px}
-[data-status=MERGED] i{background:#e4dafa;color:#533481}[data-status=OPEN] i{background:#cdf8bf}
-[hidden]{display:none}footer{padding:2em 0;line-height:1.7}
-@media(max-width:600px){time{display:none}nav input{flex-basis:100%}header{font-size:11px}button{font-size:14px;padding:8px 12px}}
+*{box-sizing:border-box}
+:root{--ink:#141f35;--muted:#566780;--blue:#205bea;--line:#e2e7ef;--soft:#f2f5fa}
+body{background:#f8f9fc;margin:0;color:var(--ink);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a,button{color:inherit;text-decoration:none}
+button,input{font:inherit;border:0;background:none}
+button{cursor:pointer;padding:0}
+button,a,input{touch-action:manipulation}
+:focus-visible{outline:3px solid #3675ef;outline-offset:3px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap,.brand,.demo,.profile,.totals,.totals span,.toolbar,.search,nav,button,.badge,.meta,.heading,footer{display:flex;align-items:center}
+header .wrap{height:74px;gap:24px}
+.brand{font-size:23px;letter-spacing:-1.2px;font-weight:750;margin-right:auto;gap:10px}
+.brand svg{width:35px;height:35px;color:white;background:var(--blue);padding:6px;border-radius:10px}
+.demo,.profile{font-size:14px;font-weight:600;gap:8px}
+.demo{color:var(--muted);border-right:1px solid var(--line);padding-right:24px}
+.demo svg:last-child{width:14px}
+.profile:hover,.demo:hover,footer a:hover{color:var(--blue)}
+.avatar{position:relative;display:grid;place-items:center;width:40px;height:40px;background:#e4ecff;border-radius:12px;color:#2448a0;overflow:hidden;font-weight:700;box-shadow:0 0 0 1px #1726440d}
+.avatar img{opacity:0;background:white;position:absolute;width:100%;height:100%;object-fit:cover}
+.profile .avatar{width:32px;height:32px;border-radius:50%}
+.hero{position:relative;isolation:isolate;margin:32px 0 36px;border-radius:22px;background:#e9f4ff;overflow:hidden;padding:36px 44px 34px;box-shadow:0 2px 4px #10265805}
+canvas,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+canvas{image-rendering:pixelated}
+.hero:after{content:"";background:linear-gradient(90deg,#e7f3ff 0%,#e7f3fff9 36%,#e7f3ffe8 45%,transparent 67%);box-shadow:inset 0 0 0 1px #19345d0d;border-radius:inherit}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#2159bf;font-weight:700;letter-spacing:1.6px;font-size:11px;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font-size:clamp(44px,5vw,64px);letter-spacing:-.064em;line-height:1.15;margin:9px 0 18px}
+.goal{width:min(390px,47%)}
+.goal div{display:flex;align-items:baseline;gap:5px;font-size:14px;color:#465b76}
+.goal b{font-size:19px;color:var(--ink)}
+.goal strong{margin-left:auto;color:#164fc9}
+progress{width:100%;height:10px;display:block;border:none;border-radius:6px;overflow:hidden;margin:7px 0 20px;appearance:none;background:#cddff3;color:var(--blue)}
+progress::-webkit-progress-bar{background:#cddff3}
+progress::-webkit-progress-value{background:var(--blue);border-radius:6px}
+progress::-moz-progress-bar{background:var(--blue)}
+.totals{gap:20px;font-size:14px;color:#455b76}
+.totals span{gap:6px}
+.totals b{color:var(--ink)}
+.totals svg{width:16px}
+.heading{gap:10px;margin-bottom:17px}
+h2{font-size:25px;letter-spacing:-1px}
+#count{font-size:13px;background:#e6ebf4;padding:2px 9px;border-radius:12px;font-weight:650;color:#3b4e6c}
+.updated{margin-left:auto;color:var(--muted);font-size:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 18px #162c4e04}
+.toolbar{padding:16px 20px;gap:16px}
+nav{padding:4px;background:var(--soft);border-radius:11px;gap:3px}
+button,.search{gap:8px;font-size:14px;color:#52627b}
+button{font-weight:600;justify-content:center;padding:8px 13px;border-radius:8px}
+button:hover{color:var(--blue)}
+nav button[aria-pressed=true]{color:#1d55c6;background:white;box-shadow:0 1px 4px #10234420}
+button small{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+#web{padding:6px 0;white-space:nowrap;font-size:13px}
+#web:before{content:"";width:30px;height:18px;background:radial-gradient(circle at 9px 9px,white 6px,transparent 7px),#a4b1c5;border-radius:20px}
+#web[aria-pressed=true]:before{background:radial-gradient(circle at 21px 9px,white 6px,transparent 7px),var(--blue)}
+.search{margin-left:auto;border:1px solid #d9dfeb;border-radius:10px;padding:10px 12px;width:min(310px,31%)}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #356cf418}
+input{min-width:0;width:100%;padding:0;color:var(--ink)}
+input:focus-visible{outline:none}
+input::placeholder{color:#65738b}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font:13px/18px monospace}
+main a{display:grid;grid-template-columns:40px minmax(0,1fr) 106px 106px 18px;align-items:center;gap:17px;padding:19px 24px;border-top:1px solid #e9ecf3}
+main a:last-child{border-radius:0 0 18px 18px}
+main a:hover{background:#f7faff}
+.summary{overflow-wrap:anywhere}
+.summary strong{font-size:16px;letter-spacing:-.25px;font-weight:600}
+main a:hover strong,main a:hover .arrow{color:var(--blue)}
+.meta{gap:7px;font-size:13px;color:var(--muted);margin-top:5px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;color:#295bb5;background:#eef4ff;padding:1px 6px;border-radius:5px}
+.badge{gap:5px;font-size:12px;font-weight:600;border-radius:20px;padding:5px 10px;justify-self:start;color:#b03946;background:#fff0f1}
+.badge svg{width:15px;height:15px;stroke-width:2}
+[data-status=MERGED] .badge{color:#763ccc;background:#f3edff}
+[data-status=OPEN] .badge{color:#087650;background:#e3f8ee}
+time,footer{color:var(--muted);font-size:13px}
+.arrow{color:#8492a8}
+#empty{text-align:center;border-top:1px solid var(--line);padding:48px 10px}
+#empty button{margin:10px auto 0;color:var(--blue)}
+footer{padding:24px 0 45px;justify-content:space-between;gap:14px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:930px){
+.toolbar{flex-wrap:wrap;gap:12px;justify-content:space-between}
+.search{order:-1;width:100%}
+.hero{padding:30px}
+.totals{gap:12px}
+main a{grid-template-columns:36px minmax(0,1fr) 88px 92px;gap:12px;padding:16px}
+.arrow{display:none}
+}
+@media(max-width:690px){
+header .wrap{height:62px;gap:12px}
+.brand{font-size:19px;gap:7px}
+.brand svg,.profile .avatar{width:30px;height:30px}
+.profile .handle,.demo svg:last-child,kbd{display:none}
+.demo{font-size:12px;padding:0;border:0;gap:5px}
+.hero{padding:22px 20px 149px;margin:18px 0 24px;border-radius:16px}
+canvas{inset:auto 0 0 auto;width:165%;height:149px}
+.hero:after{background:linear-gradient(#e7f3ff calc(100% - 149px),transparent calc(100% - 119px))}
+h1{font-size:40px;margin:6px 0}
+.goal{width:100%}
+.goal div{font-size:13px}
+progress{margin:5px 0 11px;height:8px}
+.totals{font-size:12px;gap:12px}
+.totals span{gap:4px}
+.totals svg{display:none}
+.heading{margin-bottom:12px;gap:7px}
+h2{font-size:21px}
+.updated{font-size:11px}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px}
+nav{grid-column:1/-1;justify-content:space-between;order:1}
+nav button{font-size:12px;gap:4px;flex:auto;padding:8px 2px}
+#web{font-size:12px;gap:6px}
+.search{padding:9px 8px;font-size:16px}
+.search input::placeholder{font-size:13px}
+main a{grid-template-columns:30px 1fr auto;gap:6px 10px;align-items:start;padding:16px 13px}
+.summary{display:contents}
+.summary strong{grid-area:1/2/2/4;font-size:14px}
+.avatar{width:30px;height:30px;border-radius:9px;grid-row:1/3}
+.meta{grid-area:2/2/3/4;gap:5px;margin:0;font-size:12px}
+.badge{grid-area:3/2;font-size:11px;padding:3px 7px}
+time{grid-area:3/3;font-size:11px;align-self:center}
+}
+@media(max-width:375px){.updated{display:none}nav small{display:none}.totals{gap:7px}}
 </style>
-<header><b>Mergefolio</b> PUBLIC PRs / @@today@@</header>
-<section><div>&#64;@@user@@<h1>Road to @@goal@@</h1>@@opened@@ open · @@repos@@ repositories</div>
-<div><em>@@merged@@</em> merged</div>
-<progress aria-label="Merged pull requests" max="@@goal@@" value="@@merged@@"></progress></section>
-<nav aria-label="Filters"><button aria-pressed="true">All</button><button aria-pressed="false">Merged</button><button aria-pressed="false">Open</button><button aria-pressed="false">Closed</button><button aria-pressed="false" id="web">Web3</button>
-<input type="search" aria-label="Search contributions" placeholder="Search projects or titles"></nav>
-<p aria-live="polite"></p><main>@@items@@</main>
-<footer>@@demo@@Public GitHub pull requests · Excludes @@excluded@@<br>Dates show merge or latest update. Web3 uses a curated list of organizations.</footer>
+<body id="top">
+<svg style="display:none" aria-hidden="true">
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5"/></symbol>
+<symbol id="MERGED" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="15" r="3"/><path d="M6 8v8M6 8q1 7 9 7"/></symbol>
+<symbol id="OPEN" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="19" r="3"/><path d="M6 8v8M18 16V8q0-3-3-3h-3m3-3-3 3 3 3"/></symbol>
+<symbol id="CLOSED" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="19" r="3"/><path d="M6 8v8m12 0v-4m-3-9 6 6m0-6-6 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M5 19V5q0-2 2-2h12v18H7a2 2 0 0 1 0-4h12M9 7h5"/></symbol>
+</svg>
+<header><div class="wrap">
+<a class="brand" href="#top"><svg><use href="#MERGED"/></svg>Mergefolio</a>
+@@demo@@
+<a class="profile" aria-label="GitHub profile for @@user@@" href="https://github.com/@@user@@"><span class="avatar" aria-hidden="true">GH<img alt="" referrerpolicy="no-referrer" src="https://github.com/@@user@@.png?size=80"></span><span class="handle">&#64;@@user@@</span></a>
+</div></header>
+<div class="wrap">
+<section class="hero">
+<canvas width="400" height="100" aria-hidden="true"></canvas>
+<div class="eyebrow"><svg viewBox="0 0 24 24"><path d="M5 22V3q4-2 8 0t7 0v10q-3 2-7 0t-8 0"/></svg>Merge goal</div>
+<h1>Road to @@goal@@</h1>
+<div class="goal">
+<div><b>@@merged@@</b> of @@goal@@ PRs merged <strong>@@percent@@%</strong></div>
+<progress aria-label="Merged pull requests" max="@@goal@@" value="@@merged@@"></progress>
+</div>
+<div class="totals"><span><svg><use href="#OPEN"/></svg><b>@@opened@@</b> open</span><span><svg><use href="#book"/></svg><b>@@repos@@</b> repositories</span></div>
+</section>
+<div class="heading"><h2>Pull requests</h2><span id="count" aria-live="polite">@@total@@</span><span class="updated">Updated @@today@@</span></div>
+<div class="panel">
+<div class="toolbar">
+<nav aria-label="Pull request status">
+<button data-filter="ALL" aria-pressed="true">All <small>@@total@@</small></button>
+<button data-filter="MERGED" aria-pressed="false">Merged <small>@@merged@@</small></button>
+<button data-filter="OPEN" aria-pressed="false">Open <small>@@opened@@</small></button>
+<button data-filter="CLOSED" aria-pressed="false">Closed <small>@@closed@@</small></button>
+</nav>
+<button id="web" aria-pressed="false">Web3 only</button>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search pull requests" placeholder="Search repo, title or #ID" aria-keyshortcuts="/"><kbd>/</kbd></label>
+</div>
+<main>@@items@@</main>
+<div id="empty" hidden>No matching pull requests.<button>Clear filters</button></div>
+</div>
+<footer>Excludes @@excluded@@ <a href="#top">Back to top ↑</a></footer>
+</div>
 <script>
-const buttons=[...document.querySelectorAll('button')], input=document.querySelector('input')
+const tabs=[...document.querySelectorAll('nav button')]
+const rows=[...document.querySelectorAll('main a')]
+const input=document.querySelector('input'), web=document.querySelector('#web')
 let status='ALL',webOnly=false
 function update(){
- let count=0
- for(const row of document.querySelectorAll("main a")){
-  row.hidden=(status!=='ALL' && row.dataset.status!==status) ||
-    (webOnly && row.dataset.web!=='1') || !row.textContent.toLowerCase().includes(input.value.trim().toLowerCase())
-  if(!row.hidden)count++
+ const query=input.value.trim().toLowerCase()
+ const totals={ALL:0,MERGED:0,OPEN:0,CLOSED:0}
+ for(const row of rows){
+  const matches=(!webOnly||row.dataset.web==='1')&&row.querySelector('.summary').textContent.toLowerCase().includes(query)
+  if(matches){totals.ALL++;totals[row.dataset.status]++}
+  row.hidden=!matches||(status!=='ALL'&&row.dataset.status!==status)
  }
- document.querySelector('p').textContent=count?count+' pull request'+(count===1?'':'s'):'No matches. Try another search or filter.'
+ for(const tab of tabs){
+  tab.setAttribute('aria-pressed',tab.dataset.filter===status)
+  tab.querySelector('small').textContent=totals[tab.dataset.filter]
+ }
+ web.setAttribute('aria-pressed',webOnly)
+ document.querySelector('#count').textContent=totals[status]
+ document.querySelector('#empty').hidden=!!totals[status]
 }
-for(const button of buttons)button.onclick=()=>{
- if(button.id==='web')webOnly=!webOnly
- else status=button.textContent.toUpperCase()
- for(const b of buttons)b.setAttribute('aria-pressed',b.id==='web'?webOnly:b.textContent.toUpperCase()===status)
- update()
-}
+for(const tab of tabs)tab.onclick=()=>{status=tab.dataset.filter;update()}
+web.onclick=()=>{webOnly=!webOnly;update()}
 input.oninput=update
+document.querySelector('#empty button').onclick=()=>{
+ input.value='';status='ALL';webOnly=false;update();input.focus()
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.target!==input){
+  e.preventDefault();input.focus()
+ }
+})
+for(const img of document.images){
+ img.onload=()=>img.style.opacity="1"
+ img.onerror=()=>img.hidden=true
+ if(img.complete&&img.naturalWidth)img.onload()
+}
 update()
-</script></html>
+
+// Paint the summit at low resolution so the exported file needs no artwork downloads.
+const ctx=document.querySelector('canvas').getContext('2d')
+let seed=87
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+function rect(x,y,w,h,color){
+ ctx.fillStyle=color;ctx.fillRect(Math.floor(x),Math.floor(y),w,h)
+}
+const sky=ctx.createLinearGradient(0,0,0,75)
+sky.addColorStop(0,'#8cc8ff');sky.addColorStop(.75,'#d3efff');sky.addColorStop(1,'#ffefd7')
+rect(0,0,400,100,sky)
+for(let i=-15;i<=15;i++){
+ const w=Math.round(Math.sqrt(233-i*i))
+ rect(257-w,35+i,2*w,1,i>7?'#ffbf65':'#ffda78')
+}
+function cloud(x,y,w){
+ for(let i=0;i<w;i++){
+  const h=Math.floor((Math.sin(i/w*Math.PI)**2)*(4+3*Math.sin(i*.25)+random()))
+  rect(x+i,y-h,1,1+h,'#ffffffdb')
+ }
+}
+cloud(186,34,43);cloud(225,42,30);cloud(363,21,45);cloud(267,25,19);cloud(331,38,36)
+function ridge(points,light,dark,snow){
+ let k=1
+ for(let x=points[0][0];x<400;x++){
+  if(x>points[k][0])k++
+  const [a,b]=points[k-1],[c,d]=points[k]
+  const top=Math.round(b+(d-b)*(x-a)/(c-a)+random()*1.8)
+  const face=d>b
+  rect(x,top,1,102-top,face?dark:light)
+  if(snow&&top<58){
+   const depth=Math.max(0,Math.round((58-top)*(.48+.26*Math.sin(x*.55)+random()*.24)))
+   rect(x,top,1,depth,face?'#b7d9fe':'#f8fcff')
+   for(let j=0;j<depth;j++){
+    if(random()>.45)rect(x-j,top+depth+j,1,2,face?dark:light)
+   }
+  }
+ }
+}
+ridge([[140,62],[181,46],[216,65],[239,48],[261,62],[283,42],[328,62],[365,35],[400,63]],'#9dc8f2','#77ace9',false)
+ridge([[165,89],[222,57],[251,68],[273,51],[282,55],[313,28],[321,34],[325,34],[346,54],[357,49],[379,65],[400,54]],'#5995de','#3365b5',true)
+ridge([[158,100],[214,80],[237,75],[254,79],[279,68],[307,75],[338,58],[355,66],[372,59],[400,76]],'#3773c7','#2859a6',false)
+function tree(x,y,h,color){
+ for(let i=0;i<h;i++){
+  const width=Math.floor(i*.19*(1+i%4*.18))
+  rect(x-width,y-h+i,width*2+1,1,color)
+ }
+ rect(x,y-2,1,5,color)
+}
+for(let layer=0;layer<2;layer++){
+ const shade=layer?'#102e5a':'#1b4786'
+ for(let x=136;x<400;x++){
+  const y=(layer?104-30*Math.pow((x-296)/110,2):90-21*Math.pow((x-292)/110,2)+Math.sin(x/12)*3)+Math.max(0,212-x)*.7
+  rect(x,y,1,105,shade)
+  if(random()<.36)tree(x,y,Math.round(3+random()*9),shade)
+ }
+}
+for(const [x,y,h] of [[370,93,19],[387,90,35],[397,94,24],[211,95,21],[227,98,14]])tree(x,y,h,'#102e5a')
+rect(313,12,1,18,'#203e63')
+for(let i=0;i<14;i++)rect(314+i,12+Math.sin(i/3)*1.3,1,7,'#f65332')
+for(const [x,y] of [[283,17],[290,14],[229,23]]){
+ rect(x,y,2,1,'#285381');rect(x+2,y+1,1,1,'#285381');rect(x+3,y,2,1,'#285381')
+}
+</script></body></html>
