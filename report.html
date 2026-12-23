@@ -25,7 +25,7 @@ header .wrap{height:74px;gap:24px}
 .demo svg:last-child{width:14px}
 .profile:hover,.demo:hover,footer a:hover{color:var(--blue)}
 .avatar{position:relative;display:grid;place-items:center;width:40px;height:40px;background:#e4ecff;border-radius:12px;color:#2448a0;overflow:hidden;font-weight:700;box-shadow:0 0 0 1px #1726440d}
-.avatar img{background:white;position:absolute;width:100%;height:100%;object-fit:cover}
+.avatar img{opacity:0;background:white;position:absolute;width:100%;height:100%;object-fit:cover}
 .profile .avatar{width:32px;height:32px;border-radius:50%}
 .hero{position:relative;isolation:isolate;margin:32px 0 36px;border-radius:22px;background:#e9f4ff;overflow:hidden;padding:36px 44px 34px;box-shadow:0 2px 4px #10265805}
 canvas,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
@@ -203,8 +203,9 @@ document.addEventListener('keydown',e=>{
  }
 })
 for(const img of document.images){
+ img.onload=()=>img.style.opacity="1"
  img.onerror=()=>img.hidden=true
- if(img.complete&&!img.naturalWidth)img.hidden=true
+ if(img.complete&&img.naturalWidth)img.onload()
 }
 update()
 
