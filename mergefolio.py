@@ -68,7 +68,7 @@ def report(user, rows, goal, web3, excluded, demo=False):
     link = ('<a class="demo" href="./slots.html"><svg><use href="#cube"/></svg>'
             'Web3 demo<svg><use href="#out"/></svg></a>') if demo else ""
     replacements = dict(
-        demo=link, user=user, goal=str(goal), merged=str(merged), opened=str(counts["OPEN"]),
+        demo=link, web3=json.dumps(sorted(web3)).replace("<", r"\u003c"), user=user, goal=str(goal), merged=str(merged), opened=str(counts["OPEN"]),
         closed=str(counts["CLOSED"]), total=str(len(rows)), percent=str(min(100, merged * 100 // goal)),
         repos=str(len({p["repo"] for p in rows})), today=date.today().strftime("%b %d, %Y"),
         excluded=escape(", ".join([user+"/*", *excluded])), items="".join(items))

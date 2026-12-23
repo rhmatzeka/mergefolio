@@ -49,7 +49,7 @@ progress::-moz-progress-bar{background:var(--blue)}
 .heading{gap:10px;margin-bottom:17px}
 h2{font-size:25px;letter-spacing:-1px}
 #count{font-size:13px;background:#e6ebf4;padding:2px 9px;border-radius:12px;font-weight:650;color:#3b4e6c}
-.updated{margin-left:auto;color:var(--muted);font-size:13px}
+.updated{text-align:right;margin-left:auto;color:var(--muted);font-size:13px}
 .panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 18px #162c4e04}
 .toolbar{padding:16px 20px;gap:16px}
 nav{padding:4px;background:var(--soft);border-radius:11px;gap:3px}
@@ -752,6 +752,84 @@ for(const img of document.images){
  if(img.complete&&img.naturalWidth)img.onload()
 }
 update()
+
+// Standalone CLI exports remain offline. Only the hosted dashboard subscribes.
+if(location.hostname==='mergefolio.rahmateka.my.id' && rows.length){
+ const example=rows[0].cloneNode(true)
+ const tag=document.createElement('span')
+ tag.className='tag'
+ tag.textContent='Web3'
+ const web3=new Set(["alloy-rs", "anza-xyz", "btcsuite", "celestiaorg", "codama-idl", "ethereum", "foundry-rs", "hyperledger", "ipfs", "openzeppelin", "paradigmxyz", "sigp", "solana-foundation", "status-im", "wevm"])
+ const updated=document.querySelector('.updated')
+ const format=new Intl.DateTimeFormat('en-US',{month:'short',day:'2-digit',year:'numeric',timeZone:'UTC'})
+ let lastSync='',previous='',loading=false
+ function buildRow(pr){
+  const row=example.cloneNode(true)
+  const owner=pr.repo.split('/')[0]
+  const isWeb=web3.has(owner.toLowerCase())
+  row.href='https://github.com/'+pr.repo+'/pull/'+pr.number
+  row.dataset.status=pr.state
+  row.dataset.web=isWeb?'1':'0'
+  row.querySelector('strong').textContent=pr.title
+  const id=document.createElement('span')
+  id.textContent='#'+pr.number
+  const meta=row.querySelector('.meta')
+  meta.replaceChildren(pr.repo+' ',id)
+  if(isWeb)meta.append(tag.cloneNode(true))
+  const badge=row.querySelector('.badge')
+  badge.querySelector('use').setAttribute('href','#'+pr.state)
+  badge.lastChild.textContent=pr.state[0]+pr.state.slice(1).toLowerCase()
+  const time=row.querySelector('time')
+  time.dateTime=pr.date.slice(0,10)
+  time.textContent=format.format(new Date(pr.date))
+  const avatar=row.querySelector('.avatar')
+  avatar.firstChild.textContent=owner[0].toUpperCase()
+  const image=avatar.querySelector('img')
+  image.hidden=false
+  image.style.opacity=0
+  image.onload=()=>image.style.opacity=1
+  image.onerror=()=>image.hidden=true
+  image.src='https://github.com/'+owner+'.png?size=80'
+  return row
+ }
+ function render(list){
+  const next=list.map(buildRow)
+  const merged=list.filter(p=>p.state==='MERGED').length
+  const bar=document.querySelector('progress')
+  bar.value=merged
+  document.querySelector('.goal b').textContent=merged
+  document.querySelector('.goal strong').textContent=Math.min(100,Math.floor(merged*100/bar.max))+'%'
+  const [open,repos]=document.querySelectorAll('.totals b')
+  open.textContent=list.filter(p=>p.state==='OPEN').length
+  repos.textContent=new Set(list.map(p=>p.repo)).size
+  rows.splice(0,rows.length,...next)
+  update()
+  document.querySelector('main').replaceChildren(...rows)
+ }
+ async function refresh(){
+  if(loading||document.hidden)return
+  loading=true
+  try{
+   const response=await fetch('/api/pulls',{signal:AbortSignal.timeout(20000)})
+   if(!response.ok)throw Error()
+   const {synced,rows:list}=await response.json()
+   if(!list.length||synced<lastSync)return
+   const snapshot=JSON.stringify(list)
+   if(previous!==snapshot)render(list)
+   previous=snapshot
+   lastSync=synced
+   const time=new Date(synced)
+   const recent=Date.now()-time.getTime()<15*60000
+   updated.textContent=recent?'Synced '+time.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Last sync '+time.toLocaleString()
+   updated.title='GitHub · '+time.toLocaleString()
+  }catch{
+   updated.textContent=lastSync?'Last sync '+new Date(lastSync).toLocaleString():'Snapshot · Dec 23, 2026'
+  }finally{loading=false}
+ }
+ refresh()
+ setInterval(refresh,60000)
+ document.addEventListener('visibilitychange',refresh)
+}
 
 // Paint the summit at low resolution so the exported file needs no artwork downloads.
 const ctx=document.querySelector('canvas').getContext('2d')
