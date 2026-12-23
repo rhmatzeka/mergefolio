@@ -1,187 +1,817 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23205bea'/%3E%3Cg stroke='white' stroke-width='2' fill='none'%3E%3Cpath d='M10 10v12M10 10q1 9 10 9'/%3E%3Ccircle cx='10' cy='7' r='3'/%3E%3Ccircle cx='10' cy='25' r='3'/%3E%3Ccircle cx='23' cy='19' r='3'/%3E%3C/g%3E%3C/svg%3E">
 <title>rhmatzeka · Mergefolio</title>
 <style>
-*{box-sizing:border-box}body{background:#f5f5ee;color:#162e29;margin:0 auto;padding:4vw 5%;max-width:1030px;font:16px system-ui}
-header,nav,a,section{display:flex;align-items:center;gap:14px}header,section{justify-content:space-between}
-header,small,time,i,footer{font:13px monospace}header{padding-bottom:18px;border-bottom:1px solid}
-b{font-size:19px;letter-spacing:-1px}b:before{content:"↱";background:#c2fa75;padding:4px 6px;margin-right:9px}
-section{margin:32px 0;background:#103831;color:white;padding:5%;border-radius:16px;flex-wrap:wrap}
-h1{font-size:clamp(24px,5vw,49px);letter-spacing:-.05em;margin:8px 0}
-em{color:#c2fa75;font: bold clamp(30px,7vw,66px) monospace}
-progress{width:100%;accent-color:#c2fa75;height:16px}
-nav{flex-wrap:wrap;margin:28px 0;gap:8px}
-button,input{background:transparent;font:inherit;color:inherit;border:1px solid #abc1b9;border-radius:22px;padding:9px 15px}
-button{cursor:pointer}button[aria-pressed=true]{background:#163d34;color:white}input{flex:1;min-width:140px}
-a{border-top:1px solid #ced6cc;padding:18px 4px;color:inherit;text-decoration:none}
-a:hover{background:#e8eddf}span{flex:1;overflow-wrap:anywhere}strong{display:block;margin-top:5px}
-small,time,footer{color:#49655d}i{background:#e2e3df;padding:5px 9px;border-radius:6px}
-[data-status=MERGED] i{background:#e4dafa;color:#533481}[data-status=OPEN] i{background:#cdf8bf}
-[hidden]{display:none}footer{padding:2em 0;line-height:1.7}
-@media(max-width:600px){time{display:none}nav input{flex-basis:100%}header{font-size:11px}button{font-size:14px;padding:8px 12px}}
+*{box-sizing:border-box}
+:root{--ink:#141f35;--muted:#566780;--blue:#205bea;--line:#e2e7ef;--soft:#f2f5fa}
+body{background:#f8f9fc;margin:0;color:var(--ink);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a,button{color:inherit;text-decoration:none}
+button,input{font:inherit;border:0;background:none}
+button{cursor:pointer;padding:0}
+button,a,input{touch-action:manipulation}
+:focus-visible{outline:3px solid #3675ef;outline-offset:3px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap,.brand,.demo,.profile,.totals,.totals span,.toolbar,.search,nav,button,.badge,.meta,.heading,footer{display:flex;align-items:center}
+header .wrap{height:74px;gap:24px}
+.brand{font-size:23px;letter-spacing:-1.2px;font-weight:750;margin-right:auto;gap:10px}
+.brand svg{width:35px;height:35px;color:white;background:var(--blue);padding:6px;border-radius:10px}
+.demo,.profile{font-size:14px;font-weight:600;gap:8px}
+.demo{color:var(--muted);border-right:1px solid var(--line);padding-right:24px}
+.demo svg:last-child{width:14px}
+.profile:hover,.demo:hover,footer a:hover{color:var(--blue)}
+.avatar{position:relative;display:grid;place-items:center;width:40px;height:40px;background:#e4ecff;border-radius:12px;color:#2448a0;overflow:hidden;font-weight:700;box-shadow:0 0 0 1px #1726440d}
+.avatar img{background:white;position:absolute;width:100%;height:100%;object-fit:cover}
+.profile .avatar{width:32px;height:32px;border-radius:50%}
+.hero{position:relative;isolation:isolate;margin:32px 0 36px;border-radius:22px;background:#e9f4ff;overflow:hidden;padding:36px 44px 34px;box-shadow:0 2px 4px #10265805}
+canvas,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+canvas{image-rendering:pixelated}
+.hero:after{content:"";background:linear-gradient(90deg,#e7f3ff 0%,#e7f3fff9 36%,#e7f3ffe8 45%,transparent 67%);box-shadow:inset 0 0 0 1px #19345d0d;border-radius:inherit}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#2159bf;font-weight:700;letter-spacing:1.6px;font-size:11px;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font-size:clamp(44px,5vw,64px);letter-spacing:-.064em;line-height:1.15;margin:9px 0 18px}
+.goal{width:min(390px,47%)}
+.goal div{display:flex;align-items:baseline;gap:5px;font-size:14px;color:#465b76}
+.goal b{font-size:19px;color:var(--ink)}
+.goal strong{margin-left:auto;color:#164fc9}
+progress{width:100%;height:10px;display:block;border:none;border-radius:6px;overflow:hidden;margin:7px 0 20px;appearance:none;background:#cddff3;color:var(--blue)}
+progress::-webkit-progress-bar{background:#cddff3}
+progress::-webkit-progress-value{background:var(--blue);border-radius:6px}
+progress::-moz-progress-bar{background:var(--blue)}
+.totals{gap:20px;font-size:14px;color:#455b76}
+.totals span{gap:6px}
+.totals b{color:var(--ink)}
+.totals svg{width:16px}
+.heading{gap:10px;margin-bottom:17px}
+h2{font-size:25px;letter-spacing:-1px}
+#count{font-size:13px;background:#e6ebf4;padding:2px 9px;border-radius:12px;font-weight:650;color:#3b4e6c}
+.updated{margin-left:auto;color:var(--muted);font-size:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 18px #162c4e04}
+.toolbar{padding:16px 20px;gap:16px}
+nav{padding:4px;background:var(--soft);border-radius:11px;gap:3px}
+button,.search{gap:8px;font-size:14px;color:#52627b}
+button{font-weight:600;justify-content:center;padding:8px 13px;border-radius:8px}
+button:hover{color:var(--blue)}
+nav button[aria-pressed=true]{color:#1d55c6;background:white;box-shadow:0 1px 4px #10234420}
+button small{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+#web{padding:6px 0;white-space:nowrap;font-size:13px}
+#web:before{content:"";width:30px;height:18px;background:radial-gradient(circle at 9px 9px,white 6px,transparent 7px),#a4b1c5;border-radius:20px}
+#web[aria-pressed=true]:before{background:radial-gradient(circle at 21px 9px,white 6px,transparent 7px),var(--blue)}
+.search{margin-left:auto;border:1px solid #d9dfeb;border-radius:10px;padding:10px 12px;width:min(310px,31%)}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #356cf418}
+input{min-width:0;width:100%;padding:0;color:var(--ink)}
+input:focus-visible{outline:none}
+input::placeholder{color:#65738b}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font:13px/18px monospace}
+main a{display:grid;grid-template-columns:40px minmax(0,1fr) 106px 106px 18px;align-items:center;gap:17px;padding:19px 24px;border-top:1px solid #e9ecf3}
+main a:last-child{border-radius:0 0 18px 18px}
+main a:hover{background:#f7faff}
+.summary{overflow-wrap:anywhere}
+.summary strong{font-size:16px;letter-spacing:-.25px;font-weight:600}
+main a:hover strong,main a:hover .arrow{color:var(--blue)}
+.meta{gap:7px;font-size:13px;color:var(--muted);margin-top:5px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;color:#295bb5;background:#eef4ff;padding:1px 6px;border-radius:5px}
+.badge{gap:5px;font-size:12px;font-weight:600;border-radius:20px;padding:5px 10px;justify-self:start;color:#b03946;background:#fff0f1}
+.badge svg{width:15px;height:15px;stroke-width:2}
+[data-status=MERGED] .badge{color:#763ccc;background:#f3edff}
+[data-status=OPEN] .badge{color:#087650;background:#e3f8ee}
+time,footer{color:var(--muted);font-size:13px}
+.arrow{color:#8492a8}
+#empty{text-align:center;border-top:1px solid var(--line);padding:48px 10px}
+#empty button{margin:10px auto 0;color:var(--blue)}
+footer{padding:24px 0 45px;justify-content:space-between;gap:14px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:930px){
+.toolbar{flex-wrap:wrap;gap:12px;justify-content:space-between}
+.search{order:-1;width:100%}
+.hero{padding:30px}
+.totals{gap:12px}
+main a{grid-template-columns:36px minmax(0,1fr) 88px 92px;gap:12px;padding:16px}
+.arrow{display:none}
+}
+@media(max-width:690px){
+header .wrap{height:62px;gap:12px}
+.brand{font-size:19px;gap:7px}
+.brand svg,.profile .avatar{width:30px;height:30px}
+.profile .handle,.demo svg:last-child,kbd{display:none}
+.demo{font-size:12px;padding:0;border:0;gap:5px}
+.hero{padding:22px 20px 149px;margin:18px 0 24px;border-radius:16px}
+canvas{inset:auto 0 0 auto;width:165%;height:149px}
+.hero:after{background:linear-gradient(#e7f3ff calc(100% - 149px),transparent calc(100% - 119px))}
+h1{font-size:40px;margin:6px 0}
+.goal{width:100%}
+.goal div{font-size:13px}
+progress{margin:5px 0 11px;height:8px}
+.totals{font-size:12px;gap:12px}
+.totals span{gap:4px}
+.totals svg{display:none}
+.heading{margin-bottom:12px;gap:7px}
+h2{font-size:21px}
+.updated{font-size:11px}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px}
+nav{grid-column:1/-1;justify-content:space-between;order:1}
+nav button{font-size:12px;gap:4px;flex:auto;padding:8px 2px}
+#web{font-size:12px;gap:6px}
+.search{padding:9px 8px;font-size:16px}
+.search input::placeholder{font-size:13px}
+main a{grid-template-columns:30px 1fr auto;gap:6px 10px;align-items:start;padding:16px 13px}
+.summary{display:contents}
+.summary strong{grid-area:1/2/2/4;font-size:14px}
+.avatar{width:30px;height:30px;border-radius:9px;grid-row:1/3}
+.meta{grid-area:2/2/3/4;gap:5px;margin:0;font-size:12px}
+.badge{grid-area:3/2;font-size:11px;padding:3px 7px}
+time{grid-area:3/3;font-size:11px;align-self:center}
+}
+@media(max-width:375px){.updated{display:none}nav small{display:none}.totals{gap:7px}}
 </style>
-<header><b>Mergefolio</b> PUBLIC PRs / 2026-12-23</header>
-<section><div>&#64;rhmatzeka<h1>Road to 100</h1>11 open · 34 repositories</div>
-<div><em>50</em> merged</div>
-<progress aria-label="Merged pull requests" max="100" value="50"></progress></section>
-<nav aria-label="Filters"><button aria-pressed="true">All</button><button aria-pressed="false">Merged</button><button aria-pressed="false">Open</button><button aria-pressed="false">Closed</button><button aria-pressed="false" id="web">Web3</button>
-<input type="search" aria-label="Search contributions" placeholder="Search projects or titles"></nav>
-<p aria-live="polite"></p><main><a href="https://github.com/paradigmxyz/solar/pull/2881" data-status="OPEN" data-web="1">
-        <span><small>paradigmxyz/solar #2881  · WEB3</small>
-        <strong>docs: clarify block reads after vm.roll</strong></span><i>Open</i><time>2026-12-23</time></a><a href="https://github.com/sigp/discv5/pull/326" data-status="OPEN" data-web="1">
-        <span><small>sigp/discv5 #326  · WEB3</small>
-        <strong>fix: collect every NODES response to a designated FINDNODE</strong></span><i>Open</i><time>2026-12-23</time></a><a href="https://github.com/ethereum/ethereum-org-website/pull/19672" data-status="MERGED" data-web="1">
-        <span><small>ethereum/ethereum-org-website #19672  · WEB3</small>
-        <strong>Update TokenPocket: add EIP-7702 support</strong></span><i>Merged</i><time>2026-12-22</time></a><a href="https://github.com/kubecost/kubectl-cost/pull/235" data-status="CLOSED" data-web="0">
-        <span><small>kubecost/kubectl-cost #235 </small>
-        <strong>Port forward over WebSockets with SPDY fallback for K8s 1.31+</strong></span><i>Closed</i><time>2026-12-22</time></a><a href="https://github.com/ethereum/ethereum-org-website/pull/20145" data-status="MERGED" data-web="1">
-        <span><small>ethereum/ethereum-org-website #20145  · WEB3</small>
-        <strong>Clarify the receive steps in the wallet guide</strong></span><i>Merged</i><time>2026-12-21</time></a><a href="https://github.com/kubecost/kubectl-cost/pull/236" data-status="MERGED" data-web="0">
-        <span><small>kubecost/kubectl-cost #236 </small>
-        <strong>Pass the service port to ProxyGet as decimal digits</strong></span><i>Merged</i><time>2026-12-21</time></a><a href="https://github.com/foundry-rs/foundry/pull/19122" data-status="MERGED" data-web="1">
-        <span><small>foundry-rs/foundry #19122  · WEB3</small>
-        <strong>fix(cast): reject odd-length output in concat-hex</strong></span><i>Merged</i><time>2026-12-21</time></a><a href="https://github.com/caelestia-dots/shell/pull/2310" data-status="OPEN" data-web="0">
-        <span><small>caelestia-dots/shell #2310 </small>
-        <strong>fix(daemons): configurable critical action, cancel it on charger plug-in</strong></span><i>Open</i><time>2026-12-20</time></a><a href="https://github.com/OpenZeppelin/compact-contracts/pull/1247" data-status="MERGED" data-web="1">
-        <span><small>OpenZeppelin/compact-contracts #1247  · WEB3</small>
-        <strong>fix(token): take Uint&lt;128&gt; burn amounts in ZOwnableNativeShieldedToken</strong></span><i>Merged</i><time>2026-12-16</time></a><a href="https://github.com/ipfs/kubo/pull/11492" data-status="OPEN" data-web="1">
-        <span><small>ipfs/kubo #11492  · WEB3</small>
-        <strong>fix(pinmfs): log failed MFS pins by rechecking until pinned</strong></span><i>Open</i><time>2026-12-14</time></a><a href="https://github.com/codama-idl/renderers-js-umi/pull/80" data-status="CLOSED" data-web="1">
-        <span><small>codama-idl/renderers-js-umi #80  · WEB3</small>
-        <strong>Escape comment terminators in generated docblocks</strong></span><i>Closed</i><time>2026-12-11</time></a><a href="https://github.com/OpenZeppelin/compact-tools/pull/237" data-status="MERGED" data-web="1">
-        <span><small>OpenZeppelin/compact-tools #237  · WEB3</small>
-        <strong>fix(compact-lint): refuse contracts that share an artifact directory</strong></span><i>Merged</i><time>2026-12-10</time></a><a href="https://github.com/gocolly/colly/pull/931" data-status="OPEN" data-web="0">
-        <span><small>gocolly/colly #931 </small>
-        <strong>Keep the decompressed part of a truncated gzip body</strong></span><i>Open</i><time>2026-12-10</time></a><a href="https://github.com/ScoopInstaller/Extras/pull/19358" data-status="OPEN" data-web="0">
-        <span><small>ScoopInstaller/Extras #19358 </small>
-        <strong>gobrew: Add version 1.10.17</strong></span><i>Open</i><time>2026-12-07</time></a><a href="https://github.com/status-im/status-go/pull/8023" data-status="OPEN" data-web="1">
-        <span><small>status-im/status-go #8023  · WEB3</small>
-        <strong>fix(timesource): bound NTP server name resolution by the query timeout</strong></span><i>Open</i><time>2026-12-07</time></a><a href="https://github.com/microsoft/vscode-python/pull/26273" data-status="OPEN" data-web="0">
-        <span><small>microsoft/vscode-python #26273 </small>
-        <strong>Respect TestRunRequest.exclude when running tests</strong></span><i>Open</i><time>2026-12-07</time></a><a href="https://github.com/wimpysworld/deb-get/pull/2105" data-status="CLOSED" data-web="0">
-        <span><small>wimpysworld/deb-get #2105 </small>
-        <strong>feat: add CrossMacro</strong></span><i>Closed</i><time>2026-12-06</time></a><a href="https://github.com/solana-foundation/solana-go/pull/527" data-status="MERGED" data-web="1">
-        <span><small>solana-foundation/solana-go #527  · WEB3</small>
-        <strong>feat(rpc): export jsonrpc.UseFixedID</strong></span><i>Merged</i><time>2026-12-03</time></a><a href="https://github.com/gofrs/uuid/pull/270" data-status="OPEN" data-web="0">
-        <span><small>gofrs/uuid #270 </small>
-        <strong>Retry a failed V1 clock sequence or node ID initialization</strong></span><i>Open</i><time>2026-11-25</time></a><a href="https://github.com/caelestia-dots/shell/pull/2072" data-status="MERGED" data-web="0">
-        <span><small>caelestia-dots/shell #2072 </small>
-        <strong>fix(bar,nexus): use paired for bluetooth devices</strong></span><i>Merged</i><time>2026-11-25</time></a><a href="https://github.com/wimpysworld/deb-get/pull/2110" data-status="MERGED" data-web="0">
-        <span><small>wimpysworld/deb-get #2110 </small>
-        <strong>feat: add nicebucket</strong></span><i>Merged</i><time>2026-11-24</time></a><a href="https://github.com/wimpysworld/deb-get/pull/2109" data-status="MERGED" data-web="0">
-        <span><small>wimpysworld/deb-get #2109 </small>
-        <strong>feat: add HTTP Toolkit</strong></span><i>Merged</i><time>2026-11-24</time></a><a href="https://github.com/wimpysworld/deb-get/pull/2107" data-status="MERGED" data-web="0">
-        <span><small>wimpysworld/deb-get #2107 </small>
-        <strong>feat: add Cherry Studio</strong></span><i>Merged</i><time>2026-11-24</time></a><a href="https://github.com/wimpysworld/deb-get/pull/2104" data-status="MERGED" data-web="0">
-        <span><small>wimpysworld/deb-get #2104 </small>
-        <strong>feat: add Asyar</strong></span><i>Merged</i><time>2026-11-24</time></a><a href="https://github.com/wimpysworld/deb-get/pull/2103" data-status="MERGED" data-web="0">
-        <span><small>wimpysworld/deb-get #2103 </small>
-        <strong>feat: add Mister Download Manager</strong></span><i>Merged</i><time>2026-11-24</time></a><a href="https://github.com/ethereum/ethereum-org-website/pull/19845" data-status="MERGED" data-web="1">
-        <span><small>ethereum/ethereum-org-website #19845  · WEB3</small>
-        <strong>Describe Devcon Mumbai as a past event on its video page</strong></span><i>Merged</i><time>2026-11-24</time></a><a href="https://github.com/alloy-rs/alloy/pull/4560" data-status="CLOSED" data-web="1">
-        <span><small>alloy-rs/alloy #4560  · WEB3</small>
-        <strong>feat(transport-http): AuthLayer for RequestPacket transports without hyper</strong></span><i>Closed</i><time>2026-11-23</time></a><a href="https://github.com/ScoopInstaller/Extras/pull/19356" data-status="MERGED" data-web="0">
-        <span><small>ScoopInstaller/Extras #19356 </small>
-        <strong>rattler-build: Add version 0.80.2</strong></span><i>Merged</i><time>2026-11-17</time></a><a href="https://github.com/ScoopInstaller/Main/pull/8841" data-status="MERGED" data-web="0">
-        <span><small>ScoopInstaller/Main #8841 </small>
-        <strong>nsq: Add version 1.3.0</strong></span><i>Merged</i><time>2026-11-14</time></a><a href="https://github.com/alper-han/CrossMacro/pull/109" data-status="MERGED" data-web="0">
-        <span><small>alper-han/CrossMacro #109 </small>
-        <strong>fix(packaging): accept libicu78 in the deb dependencies</strong></span><i>Merged</i><time>2026-11-14</time></a><a href="https://github.com/wimpysworld/deb-get/pull/2076" data-status="MERGED" data-web="0">
-        <span><small>wimpysworld/deb-get #2076 </small>
-        <strong>feat: add SimpleX Chat</strong></span><i>Merged</i><time>2026-11-13</time></a><a href="https://github.com/wimpysworld/deb-get/pull/2078" data-status="MERGED" data-web="0">
-        <span><small>wimpysworld/deb-get #2078 </small>
-        <strong>feat: add Biopass</strong></span><i>Merged</i><time>2026-11-13</time></a><a href="https://github.com/wimpysworld/deb-get/pull/2075" data-status="MERGED" data-web="0">
-        <span><small>wimpysworld/deb-get #2075 </small>
-        <strong>feat: add PdfCraft</strong></span><i>Merged</i><time>2026-11-13</time></a><a href="https://github.com/wimpysworld/deb-get/pull/2077" data-status="MERGED" data-web="0">
-        <span><small>wimpysworld/deb-get #2077 </small>
-        <strong>feat: add ZapFast</strong></span><i>Merged</i><time>2026-11-13</time></a><a href="https://github.com/KhronosGroup/OpenCL-ICD-Loader/pull/292" data-status="MERGED" data-web="0">
-        <span><small>KhronosGroup/OpenCL-ICD-Loader #292 </small>
-        <strong>Fix transposed arguments to calloc in khrIcdLayerAdd</strong></span><i>Merged</i><time>2026-11-12</time></a><a href="https://github.com/celestiaorg/celestia-core/pull/3567" data-status="CLOSED" data-web="1">
-        <span><small>celestiaorg/celestia-core #3567  · WEB3</small>
-        <strong>fix(consensus): [high] apply KMSSigningDelay to RetrySignerClient</strong></span><i>Closed</i><time>2026-11-12</time></a><a href="https://github.com/btcsuite/btcd/pull/2677" data-status="OPEN" data-web="1">
-        <span><small>btcsuite/btcd #2677  · WEB3</small>
-        <strong>btcjson+rpcclient: add signrawtransactionwithkey</strong></span><i>Open</i><time>2026-11-12</time></a><a href="https://github.com/go-ini/ini/pull/419" data-status="CLOSED" data-web="0">
-        <span><small>go-ini/ini #419 </small>
-        <strong>file: drop removed keys and sections on Reload</strong></span><i>Closed</i><time>2026-11-11</time></a><a href="https://github.com/caelestia-dots/shell/pull/2073" data-status="MERGED" data-web="0">
-        <span><small>caelestia-dots/shell #2073 </small>
-        <strong>fix(bar): sort unnamed bluetooth devices last in the popout</strong></span><i>Merged</i><time>2026-11-07</time></a><a href="https://github.com/opensourcepos/opensourcepos/pull/4791" data-status="CLOSED" data-web="0">
-        <span><small>opensourcepos/opensourcepos #4791 </small>
-        <strong>chore(i18n): replace untranslated English values in non-English catalogs with empty strings</strong></span><i>Closed</i><time>2026-11-04</time></a><a href="https://github.com/Chaguar/orderer/pull/1393" data-status="MERGED" data-web="0">
-        <span><small>Chaguar/orderer #1393 </small>
-        <strong>Use the same startup log line on all node types</strong></span><i>Merged</i><time>2026-11-01</time></a><a href="https://github.com/hyperledger/fabric/pull/5652" data-status="MERGED" data-web="1">
-        <span><small>hyperledger/fabric #5652  · WEB3</small>
-        <strong>Fix nil member dereference in gossip discovery learnExistingMembers</strong></span><i>Merged</i><time>2026-11-01</time></a><a href="https://github.com/gorilla/schema/pull/261" data-status="OPEN" data-web="0">
-        <span><small>gorilla/schema #261 </small>
-        <strong>fix: keep colons in default tag values</strong></span><i>Open</i><time>2026-11-01</time></a><a href="https://github.com/zzet/gortex/pull/1211" data-status="MERGED" data-web="0">
-        <span><small>zzet/gortex #1211 </small>
-        <strong>perf(indexer): keep the provider&#x27;s vectors in the vector plan instead of copying them</strong></span><i>Merged</i><time>2026-10-31</time></a><a href="https://github.com/zzet/gortex/pull/1210" data-status="MERGED" data-web="0">
-        <span><small>zzet/gortex #1210 </small>
-        <strong>ci(plugin): validate the generated plugin instead of diffing an untracked bundle</strong></span><i>Merged</i><time>2026-10-31</time></a><a href="https://github.com/repowise-dev/repowise/pull/4987" data-status="MERGED" data-web="0">
-        <span><small>repowise-dev/repowise #4987 </small>
-        <strong>fix(workspace): a bin-only Cargo crate publishes no library</strong></span><i>Merged</i><time>2026-10-31</time></a><a href="https://github.com/hahwul/dalfox/pull/1620" data-status="MERGED" data-web="0">
-        <span><small>hahwul/dalfox #1620 </small>
-        <strong>chore: fix stale and misplaced code comments</strong></span><i>Merged</i><time>2026-10-31</time></a><a href="https://github.com/hahwul/dalfox/pull/1619" data-status="MERGED" data-web="0">
-        <span><small>hahwul/dalfox #1619 </small>
-        <strong>docs: fix CLI reference drift (-p locations, --dedup-urls exact, --blind-oob, --waf-evasion, README subcommands)</strong></span><i>Merged</i><time>2026-10-31</time></a><a href="https://github.com/hahwul/dalfox/pull/1618" data-status="MERGED" data-web="0">
-        <span><small>hahwul/dalfox #1618 </small>
-        <strong>test(encoding): cover looks_like_graphql_operation, parse_json_object_or_array, and build_pointer</strong></span><i>Merged</i><time>2026-10-31</time></a><a href="https://github.com/hahwul/dalfox/pull/1617" data-status="MERGED" data-web="0">
-        <span><small>hahwul/dalfox #1617 </small>
-        <strong>test(markdown): cover md_cell, md_code_cell, code_fence_for, and longest_backtick_run</strong></span><i>Merged</i><time>2026-10-31</time></a><a href="https://github.com/amd/gaia/pull/6128" data-status="MERGED" data-web="0">
-        <span><small>amd/gaia #6128 </small>
-        <strong>chore(eval): remove 34 unused prompt files from eval/prompts</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/amd/gaia/pull/6147" data-status="MERGED" data-web="0">
-        <span><small>amd/gaia #6147 </small>
-        <strong>docs(guides): card every guide the User Guides nav lists on the index page</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/amd/gaia/pull/6146" data-status="MERGED" data-web="0">
-        <span><small>amd/gaia #6146 </small>
-        <strong>docs(custom-agent): snapshot each agent&#x27;s tools after registering them</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/amd/gaia/pull/6145" data-status="MERGED" data-web="0">
-        <span><small>amd/gaia #6145 </small>
-        <strong>docs: name /full-access confirm and the environment tags for --exclude-tag</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/hahwul/dalfox/pull/1598" data-status="MERGED" data-web="0">
-        <span><small>hahwul/dalfox #1598 </small>
-        <strong>feat(vuln_libs): read library versions from jsDelivr, unpkg, and cdnjs URLs</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/amd/gaia/pull/6132" data-status="MERGED" data-web="0">
-        <span><small>amd/gaia #6132 </small>
-        <strong>test(email): drop the prompt assertions against the retired email agent</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/hahwul/dalfox/pull/1597" data-status="MERGED" data-web="0">
-        <span><small>hahwul/dalfox #1597 </small>
-        <strong>test(scan): cover looks_like_form_urlencoded</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/hahwul/dalfox/pull/1596" data-status="MERGED" data-web="0">
-        <span><small>hahwul/dalfox #1596 </small>
-        <strong>test(job): cover parse_status_filter</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/hahwul/dalfox/pull/1594" data-status="MERGED" data-web="0">
-        <span><small>hahwul/dalfox #1594 </small>
-        <strong>feat(vuln_libs): add DOMPurify, Underscore, and Knockout to the vulnerable-library dataset</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/amd/gaia/pull/6134" data-status="MERGED" data-web="0">
-        <span><small>amd/gaia #6134 </small>
-        <strong>docs(gaia): quote the real Access denied message</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/amd/gaia/pull/6135" data-status="MERGED" data-web="0">
-        <span><small>amd/gaia #6135 </small>
-        <strong>docs(eval): use tags the shipped scenarios carry in the tag-filter example</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/amd/gaia/pull/6133" data-status="MERGED" data-web="0">
-        <span><small>amd/gaia #6133 </small>
-        <strong>docs(skills): create ~/my-skills before forking a starter skill</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/amd/gaia/pull/6129" data-status="MERGED" data-web="0">
-        <span><small>amd/gaia #6129 </small>
-        <strong>docs: replace the retired --bypass-permissions and /bypass with --full-access</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/hahwul/dalfox/pull/1592" data-status="MERGED" data-web="0">
-        <span><small>hahwul/dalfox #1592 </small>
-        <strong>fix(payload): sync payload help, tips, and doc comment with the code</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/hahwul/dalfox/pull/1591" data-status="MERGED" data-web="0">
-        <span><small>hahwul/dalfox #1591 </small>
-        <strong>test(waf): fail when a rules.toml entry uses an unknown waf_type</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/hahwul/dalfox/pull/1590" data-status="MERGED" data-web="0">
-        <span><small>hahwul/dalfox #1590 </small>
-        <strong>ci: run CI when embedded data files or Cargo.lock change</strong></span><i>Merged</i><time>2026-10-30</time></a><a href="https://github.com/affaan-m/ECC/pull/3269" data-status="MERGED" data-web="0">
-        <span><small>affaan-m/ECC #3269 </small>
-        <strong>fix(skills): authorize laravel-security download on the model before signing a URL</strong></span><i>Merged</i><time>2026-10-10</time></a><a href="https://github.com/wevm/viem/pull/5127" data-status="MERGED" data-web="1">
-        <span><small>wevm/viem #5127  · WEB3</small>
-        <strong>docs: remove dead Gitcoin link and fix wagmi leftovers</strong></span><i>Merged</i><time>2026-09-24</time></a></main>
-<footer><a href="./slots.html">Web3 demo · Inspect a Solidity library’s runtime bytecode →</a>Public GitHub pull requests · Excludes rhmatzeka/*, ruddypp/slb<br>Dates show merge or latest update. Web3 uses a curated list of organizations.</footer>
+<body id="top">
+<svg style="display:none" aria-hidden="true">
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5"/></symbol>
+<symbol id="MERGED" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="15" r="3"/><path d="M6 8v8M6 8q1 7 9 7"/></symbol>
+<symbol id="OPEN" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="19" r="3"/><path d="M6 8v8M18 16V8q0-3-3-3h-3m3-3-3 3 3 3"/></symbol>
+<symbol id="CLOSED" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="19" r="3"/><path d="M6 8v8m12 0v-4m-3-9 6 6m0-6-6 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M5 19V5q0-2 2-2h12v18H7a2 2 0 0 1 0-4h12M9 7h5"/></symbol>
+</svg>
+<header><div class="wrap">
+<a class="brand" href="#top"><svg><use href="#MERGED"/></svg>Mergefolio</a>
+<a class="demo" href="./slots.html"><svg><use href="#cube"/></svg>Web3 demo<svg><use href="#out"/></svg></a>
+<a class="profile" aria-label="GitHub profile for rhmatzeka" href="https://github.com/rhmatzeka"><span class="avatar" aria-hidden="true">GH<img alt="" referrerpolicy="no-referrer" src="https://github.com/rhmatzeka.png?size=80"></span><span class="handle">&#64;rhmatzeka</span></a>
+</div></header>
+<div class="wrap">
+<section class="hero">
+<canvas width="400" height="100" aria-hidden="true"></canvas>
+<div class="eyebrow"><svg viewBox="0 0 24 24"><path d="M5 22V3q4-2 8 0t7 0v10q-3 2-7 0t-8 0"/></svg>Merge goal</div>
+<h1>Road to 100</h1>
+<div class="goal">
+<div><b>50</b> of 100 PRs merged <strong>50%</strong></div>
+<progress aria-label="Merged pull requests" max="100" value="50"></progress>
+</div>
+<div class="totals"><span><svg><use href="#OPEN"/></svg><b>11</b> open</span><span><svg><use href="#book"/></svg><b>34</b> repositories</span></div>
+</section>
+<div class="heading"><h2>Pull requests</h2><span id="count" aria-live="polite">68</span><span class="updated">Updated Dec 23, 2026</span></div>
+<div class="panel">
+<div class="toolbar">
+<nav aria-label="Pull request status">
+<button data-filter="ALL" aria-pressed="true">All <small>68</small></button>
+<button data-filter="MERGED" aria-pressed="false">Merged <small>50</small></button>
+<button data-filter="OPEN" aria-pressed="false">Open <small>11</small></button>
+<button data-filter="CLOSED" aria-pressed="false">Closed <small>7</small></button>
+</nav>
+<button id="web" aria-pressed="false">Web3 only</button>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search pull requests" placeholder="Search repo, title or #ID" aria-keyshortcuts="/"><kbd>/</kbd></label>
+</div>
+<main><a href="https://github.com/paradigmxyz/solar/pull/2881" data-status="OPEN" data-web="1">
+  <span class="avatar" aria-hidden="true">P<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/paradigmxyz.png?size=80"></span>
+  <span class="summary"><strong>docs: clarify block reads after vm.roll</strong>
+    <span class="meta">paradigmxyz/solar <span>#2881</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#OPEN"/></svg>Open</span>
+  <time datetime="2026-12-23">Dec 23, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/sigp/discv5/pull/326" data-status="OPEN" data-web="1">
+  <span class="avatar" aria-hidden="true">S<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/sigp.png?size=80"></span>
+  <span class="summary"><strong>fix: collect every NODES response to a designated FINDNODE</strong>
+    <span class="meta">sigp/discv5 <span>#326</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#OPEN"/></svg>Open</span>
+  <time datetime="2026-12-23">Dec 23, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/ethereum/ethereum-org-website/pull/19672" data-status="MERGED" data-web="1">
+  <span class="avatar" aria-hidden="true">E<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/ethereum.png?size=80"></span>
+  <span class="summary"><strong>Update TokenPocket: add EIP-7702 support</strong>
+    <span class="meta">ethereum/ethereum-org-website <span>#19672</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-12-22">Dec 22, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/kubecost/kubectl-cost/pull/235" data-status="CLOSED" data-web="0">
+  <span class="avatar" aria-hidden="true">K<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/kubecost.png?size=80"></span>
+  <span class="summary"><strong>Port forward over WebSockets with SPDY fallback for K8s 1.31+</strong>
+    <span class="meta">kubecost/kubectl-cost <span>#235</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#CLOSED"/></svg>Closed</span>
+  <time datetime="2026-12-22">Dec 22, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/ethereum/ethereum-org-website/pull/20145" data-status="MERGED" data-web="1">
+  <span class="avatar" aria-hidden="true">E<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/ethereum.png?size=80"></span>
+  <span class="summary"><strong>Clarify the receive steps in the wallet guide</strong>
+    <span class="meta">ethereum/ethereum-org-website <span>#20145</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-12-21">Dec 21, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/kubecost/kubectl-cost/pull/236" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">K<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/kubecost.png?size=80"></span>
+  <span class="summary"><strong>Pass the service port to ProxyGet as decimal digits</strong>
+    <span class="meta">kubecost/kubectl-cost <span>#236</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-12-21">Dec 21, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/foundry-rs/foundry/pull/19122" data-status="MERGED" data-web="1">
+  <span class="avatar" aria-hidden="true">F<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/foundry-rs.png?size=80"></span>
+  <span class="summary"><strong>fix(cast): reject odd-length output in concat-hex</strong>
+    <span class="meta">foundry-rs/foundry <span>#19122</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-12-21">Dec 21, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/caelestia-dots/shell/pull/2310" data-status="OPEN" data-web="0">
+  <span class="avatar" aria-hidden="true">C<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/caelestia-dots.png?size=80"></span>
+  <span class="summary"><strong>fix(daemons): configurable critical action, cancel it on charger plug-in</strong>
+    <span class="meta">caelestia-dots/shell <span>#2310</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#OPEN"/></svg>Open</span>
+  <time datetime="2026-12-20">Dec 20, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/OpenZeppelin/compact-contracts/pull/1247" data-status="MERGED" data-web="1">
+  <span class="avatar" aria-hidden="true">O<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/OpenZeppelin.png?size=80"></span>
+  <span class="summary"><strong>fix(token): take Uint&lt;128&gt; burn amounts in ZOwnableNativeShieldedToken</strong>
+    <span class="meta">OpenZeppelin/compact-contracts <span>#1247</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-12-16">Dec 16, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/ipfs/kubo/pull/11492" data-status="OPEN" data-web="1">
+  <span class="avatar" aria-hidden="true">I<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/ipfs.png?size=80"></span>
+  <span class="summary"><strong>fix(pinmfs): log failed MFS pins by rechecking until pinned</strong>
+    <span class="meta">ipfs/kubo <span>#11492</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#OPEN"/></svg>Open</span>
+  <time datetime="2026-12-14">Dec 14, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/codama-idl/renderers-js-umi/pull/80" data-status="CLOSED" data-web="1">
+  <span class="avatar" aria-hidden="true">C<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/codama-idl.png?size=80"></span>
+  <span class="summary"><strong>Escape comment terminators in generated docblocks</strong>
+    <span class="meta">codama-idl/renderers-js-umi <span>#80</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#CLOSED"/></svg>Closed</span>
+  <time datetime="2026-12-11">Dec 11, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/OpenZeppelin/compact-tools/pull/237" data-status="MERGED" data-web="1">
+  <span class="avatar" aria-hidden="true">O<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/OpenZeppelin.png?size=80"></span>
+  <span class="summary"><strong>fix(compact-lint): refuse contracts that share an artifact directory</strong>
+    <span class="meta">OpenZeppelin/compact-tools <span>#237</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-12-10">Dec 10, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/gocolly/colly/pull/931" data-status="OPEN" data-web="0">
+  <span class="avatar" aria-hidden="true">G<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/gocolly.png?size=80"></span>
+  <span class="summary"><strong>Keep the decompressed part of a truncated gzip body</strong>
+    <span class="meta">gocolly/colly <span>#931</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#OPEN"/></svg>Open</span>
+  <time datetime="2026-12-10">Dec 10, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/ScoopInstaller/Extras/pull/19358" data-status="OPEN" data-web="0">
+  <span class="avatar" aria-hidden="true">S<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/ScoopInstaller.png?size=80"></span>
+  <span class="summary"><strong>gobrew: Add version 1.10.17</strong>
+    <span class="meta">ScoopInstaller/Extras <span>#19358</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#OPEN"/></svg>Open</span>
+  <time datetime="2026-12-07">Dec 07, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/status-im/status-go/pull/8023" data-status="OPEN" data-web="1">
+  <span class="avatar" aria-hidden="true">S<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/status-im.png?size=80"></span>
+  <span class="summary"><strong>fix(timesource): bound NTP server name resolution by the query timeout</strong>
+    <span class="meta">status-im/status-go <span>#8023</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#OPEN"/></svg>Open</span>
+  <time datetime="2026-12-07">Dec 07, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/microsoft/vscode-python/pull/26273" data-status="OPEN" data-web="0">
+  <span class="avatar" aria-hidden="true">M<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/microsoft.png?size=80"></span>
+  <span class="summary"><strong>Respect TestRunRequest.exclude when running tests</strong>
+    <span class="meta">microsoft/vscode-python <span>#26273</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#OPEN"/></svg>Open</span>
+  <time datetime="2026-12-07">Dec 07, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/wimpysworld/deb-get/pull/2105" data-status="CLOSED" data-web="0">
+  <span class="avatar" aria-hidden="true">W<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/wimpysworld.png?size=80"></span>
+  <span class="summary"><strong>feat: add CrossMacro</strong>
+    <span class="meta">wimpysworld/deb-get <span>#2105</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#CLOSED"/></svg>Closed</span>
+  <time datetime="2026-12-06">Dec 06, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/solana-foundation/solana-go/pull/527" data-status="MERGED" data-web="1">
+  <span class="avatar" aria-hidden="true">S<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/solana-foundation.png?size=80"></span>
+  <span class="summary"><strong>feat(rpc): export jsonrpc.UseFixedID</strong>
+    <span class="meta">solana-foundation/solana-go <span>#527</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-12-03">Dec 03, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/gofrs/uuid/pull/270" data-status="OPEN" data-web="0">
+  <span class="avatar" aria-hidden="true">G<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/gofrs.png?size=80"></span>
+  <span class="summary"><strong>Retry a failed V1 clock sequence or node ID initialization</strong>
+    <span class="meta">gofrs/uuid <span>#270</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#OPEN"/></svg>Open</span>
+  <time datetime="2026-11-25">Nov 25, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/caelestia-dots/shell/pull/2072" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">C<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/caelestia-dots.png?size=80"></span>
+  <span class="summary"><strong>fix(bar,nexus): use paired for bluetooth devices</strong>
+    <span class="meta">caelestia-dots/shell <span>#2072</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-25">Nov 25, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/wimpysworld/deb-get/pull/2110" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">W<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/wimpysworld.png?size=80"></span>
+  <span class="summary"><strong>feat: add nicebucket</strong>
+    <span class="meta">wimpysworld/deb-get <span>#2110</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-24">Nov 24, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/wimpysworld/deb-get/pull/2109" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">W<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/wimpysworld.png?size=80"></span>
+  <span class="summary"><strong>feat: add HTTP Toolkit</strong>
+    <span class="meta">wimpysworld/deb-get <span>#2109</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-24">Nov 24, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/wimpysworld/deb-get/pull/2107" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">W<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/wimpysworld.png?size=80"></span>
+  <span class="summary"><strong>feat: add Cherry Studio</strong>
+    <span class="meta">wimpysworld/deb-get <span>#2107</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-24">Nov 24, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/wimpysworld/deb-get/pull/2104" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">W<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/wimpysworld.png?size=80"></span>
+  <span class="summary"><strong>feat: add Asyar</strong>
+    <span class="meta">wimpysworld/deb-get <span>#2104</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-24">Nov 24, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/wimpysworld/deb-get/pull/2103" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">W<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/wimpysworld.png?size=80"></span>
+  <span class="summary"><strong>feat: add Mister Download Manager</strong>
+    <span class="meta">wimpysworld/deb-get <span>#2103</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-24">Nov 24, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/ethereum/ethereum-org-website/pull/19845" data-status="MERGED" data-web="1">
+  <span class="avatar" aria-hidden="true">E<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/ethereum.png?size=80"></span>
+  <span class="summary"><strong>Describe Devcon Mumbai as a past event on its video page</strong>
+    <span class="meta">ethereum/ethereum-org-website <span>#19845</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-24">Nov 24, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/alloy-rs/alloy/pull/4560" data-status="CLOSED" data-web="1">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/alloy-rs.png?size=80"></span>
+  <span class="summary"><strong>feat(transport-http): AuthLayer for RequestPacket transports without hyper</strong>
+    <span class="meta">alloy-rs/alloy <span>#4560</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#CLOSED"/></svg>Closed</span>
+  <time datetime="2026-11-23">Nov 23, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/ScoopInstaller/Extras/pull/19356" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">S<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/ScoopInstaller.png?size=80"></span>
+  <span class="summary"><strong>rattler-build: Add version 0.80.2</strong>
+    <span class="meta">ScoopInstaller/Extras <span>#19356</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-17">Nov 17, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/ScoopInstaller/Main/pull/8841" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">S<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/ScoopInstaller.png?size=80"></span>
+  <span class="summary"><strong>nsq: Add version 1.3.0</strong>
+    <span class="meta">ScoopInstaller/Main <span>#8841</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-14">Nov 14, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/alper-han/CrossMacro/pull/109" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/alper-han.png?size=80"></span>
+  <span class="summary"><strong>fix(packaging): accept libicu78 in the deb dependencies</strong>
+    <span class="meta">alper-han/CrossMacro <span>#109</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-14">Nov 14, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/wimpysworld/deb-get/pull/2076" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">W<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/wimpysworld.png?size=80"></span>
+  <span class="summary"><strong>feat: add SimpleX Chat</strong>
+    <span class="meta">wimpysworld/deb-get <span>#2076</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-13">Nov 13, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/wimpysworld/deb-get/pull/2078" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">W<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/wimpysworld.png?size=80"></span>
+  <span class="summary"><strong>feat: add Biopass</strong>
+    <span class="meta">wimpysworld/deb-get <span>#2078</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-13">Nov 13, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/wimpysworld/deb-get/pull/2075" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">W<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/wimpysworld.png?size=80"></span>
+  <span class="summary"><strong>feat: add PdfCraft</strong>
+    <span class="meta">wimpysworld/deb-get <span>#2075</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-13">Nov 13, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/wimpysworld/deb-get/pull/2077" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">W<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/wimpysworld.png?size=80"></span>
+  <span class="summary"><strong>feat: add ZapFast</strong>
+    <span class="meta">wimpysworld/deb-get <span>#2077</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-13">Nov 13, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/KhronosGroup/OpenCL-ICD-Loader/pull/292" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">K<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/KhronosGroup.png?size=80"></span>
+  <span class="summary"><strong>Fix transposed arguments to calloc in khrIcdLayerAdd</strong>
+    <span class="meta">KhronosGroup/OpenCL-ICD-Loader <span>#292</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-12">Nov 12, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/celestiaorg/celestia-core/pull/3567" data-status="CLOSED" data-web="1">
+  <span class="avatar" aria-hidden="true">C<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/celestiaorg.png?size=80"></span>
+  <span class="summary"><strong>fix(consensus): [high] apply KMSSigningDelay to RetrySignerClient</strong>
+    <span class="meta">celestiaorg/celestia-core <span>#3567</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#CLOSED"/></svg>Closed</span>
+  <time datetime="2026-11-12">Nov 12, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/btcsuite/btcd/pull/2677" data-status="OPEN" data-web="1">
+  <span class="avatar" aria-hidden="true">B<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/btcsuite.png?size=80"></span>
+  <span class="summary"><strong>btcjson+rpcclient: add signrawtransactionwithkey</strong>
+    <span class="meta">btcsuite/btcd <span>#2677</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#OPEN"/></svg>Open</span>
+  <time datetime="2026-11-12">Nov 12, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/go-ini/ini/pull/419" data-status="CLOSED" data-web="0">
+  <span class="avatar" aria-hidden="true">G<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/go-ini.png?size=80"></span>
+  <span class="summary"><strong>file: drop removed keys and sections on Reload</strong>
+    <span class="meta">go-ini/ini <span>#419</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#CLOSED"/></svg>Closed</span>
+  <time datetime="2026-11-11">Nov 11, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/caelestia-dots/shell/pull/2073" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">C<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/caelestia-dots.png?size=80"></span>
+  <span class="summary"><strong>fix(bar): sort unnamed bluetooth devices last in the popout</strong>
+    <span class="meta">caelestia-dots/shell <span>#2073</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-07">Nov 07, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/opensourcepos/opensourcepos/pull/4791" data-status="CLOSED" data-web="0">
+  <span class="avatar" aria-hidden="true">O<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/opensourcepos.png?size=80"></span>
+  <span class="summary"><strong>chore(i18n): replace untranslated English values in non-English catalogs with empty strings</strong>
+    <span class="meta">opensourcepos/opensourcepos <span>#4791</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#CLOSED"/></svg>Closed</span>
+  <time datetime="2026-11-04">Nov 04, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/Chaguar/orderer/pull/1393" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">C<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/Chaguar.png?size=80"></span>
+  <span class="summary"><strong>Use the same startup log line on all node types</strong>
+    <span class="meta">Chaguar/orderer <span>#1393</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-01">Nov 01, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hyperledger/fabric/pull/5652" data-status="MERGED" data-web="1">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hyperledger.png?size=80"></span>
+  <span class="summary"><strong>Fix nil member dereference in gossip discovery learnExistingMembers</strong>
+    <span class="meta">hyperledger/fabric <span>#5652</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-11-01">Nov 01, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/gorilla/schema/pull/261" data-status="OPEN" data-web="0">
+  <span class="avatar" aria-hidden="true">G<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/gorilla.png?size=80"></span>
+  <span class="summary"><strong>fix: keep colons in default tag values</strong>
+    <span class="meta">gorilla/schema <span>#261</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#OPEN"/></svg>Open</span>
+  <time datetime="2026-11-01">Nov 01, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/zzet/gortex/pull/1211" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">Z<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/zzet.png?size=80"></span>
+  <span class="summary"><strong>perf(indexer): keep the provider&#x27;s vectors in the vector plan instead of copying them</strong>
+    <span class="meta">zzet/gortex <span>#1211</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-31">Oct 31, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/zzet/gortex/pull/1210" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">Z<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/zzet.png?size=80"></span>
+  <span class="summary"><strong>ci(plugin): validate the generated plugin instead of diffing an untracked bundle</strong>
+    <span class="meta">zzet/gortex <span>#1210</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-31">Oct 31, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/repowise-dev/repowise/pull/4987" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">R<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/repowise-dev.png?size=80"></span>
+  <span class="summary"><strong>fix(workspace): a bin-only Cargo crate publishes no library</strong>
+    <span class="meta">repowise-dev/repowise <span>#4987</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-31">Oct 31, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hahwul/dalfox/pull/1620" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hahwul.png?size=80"></span>
+  <span class="summary"><strong>chore: fix stale and misplaced code comments</strong>
+    <span class="meta">hahwul/dalfox <span>#1620</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-31">Oct 31, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hahwul/dalfox/pull/1619" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hahwul.png?size=80"></span>
+  <span class="summary"><strong>docs: fix CLI reference drift (-p locations, --dedup-urls exact, --blind-oob, --waf-evasion, README subcommands)</strong>
+    <span class="meta">hahwul/dalfox <span>#1619</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-31">Oct 31, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hahwul/dalfox/pull/1618" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hahwul.png?size=80"></span>
+  <span class="summary"><strong>test(encoding): cover looks_like_graphql_operation, parse_json_object_or_array, and build_pointer</strong>
+    <span class="meta">hahwul/dalfox <span>#1618</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-31">Oct 31, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hahwul/dalfox/pull/1617" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hahwul.png?size=80"></span>
+  <span class="summary"><strong>test(markdown): cover md_cell, md_code_cell, code_fence_for, and longest_backtick_run</strong>
+    <span class="meta">hahwul/dalfox <span>#1617</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-31">Oct 31, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/amd/gaia/pull/6128" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/amd.png?size=80"></span>
+  <span class="summary"><strong>chore(eval): remove 34 unused prompt files from eval/prompts</strong>
+    <span class="meta">amd/gaia <span>#6128</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/amd/gaia/pull/6147" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/amd.png?size=80"></span>
+  <span class="summary"><strong>docs(guides): card every guide the User Guides nav lists on the index page</strong>
+    <span class="meta">amd/gaia <span>#6147</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/amd/gaia/pull/6146" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/amd.png?size=80"></span>
+  <span class="summary"><strong>docs(custom-agent): snapshot each agent&#x27;s tools after registering them</strong>
+    <span class="meta">amd/gaia <span>#6146</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/amd/gaia/pull/6145" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/amd.png?size=80"></span>
+  <span class="summary"><strong>docs: name /full-access confirm and the environment tags for --exclude-tag</strong>
+    <span class="meta">amd/gaia <span>#6145</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hahwul/dalfox/pull/1598" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hahwul.png?size=80"></span>
+  <span class="summary"><strong>feat(vuln_libs): read library versions from jsDelivr, unpkg, and cdnjs URLs</strong>
+    <span class="meta">hahwul/dalfox <span>#1598</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/amd/gaia/pull/6132" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/amd.png?size=80"></span>
+  <span class="summary"><strong>test(email): drop the prompt assertions against the retired email agent</strong>
+    <span class="meta">amd/gaia <span>#6132</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hahwul/dalfox/pull/1597" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hahwul.png?size=80"></span>
+  <span class="summary"><strong>test(scan): cover looks_like_form_urlencoded</strong>
+    <span class="meta">hahwul/dalfox <span>#1597</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hahwul/dalfox/pull/1596" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hahwul.png?size=80"></span>
+  <span class="summary"><strong>test(job): cover parse_status_filter</strong>
+    <span class="meta">hahwul/dalfox <span>#1596</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hahwul/dalfox/pull/1594" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hahwul.png?size=80"></span>
+  <span class="summary"><strong>feat(vuln_libs): add DOMPurify, Underscore, and Knockout to the vulnerable-library dataset</strong>
+    <span class="meta">hahwul/dalfox <span>#1594</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/amd/gaia/pull/6134" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/amd.png?size=80"></span>
+  <span class="summary"><strong>docs(gaia): quote the real Access denied message</strong>
+    <span class="meta">amd/gaia <span>#6134</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/amd/gaia/pull/6135" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/amd.png?size=80"></span>
+  <span class="summary"><strong>docs(eval): use tags the shipped scenarios carry in the tag-filter example</strong>
+    <span class="meta">amd/gaia <span>#6135</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/amd/gaia/pull/6133" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/amd.png?size=80"></span>
+  <span class="summary"><strong>docs(skills): create ~/my-skills before forking a starter skill</strong>
+    <span class="meta">amd/gaia <span>#6133</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/amd/gaia/pull/6129" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/amd.png?size=80"></span>
+  <span class="summary"><strong>docs: replace the retired --bypass-permissions and /bypass with --full-access</strong>
+    <span class="meta">amd/gaia <span>#6129</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hahwul/dalfox/pull/1592" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hahwul.png?size=80"></span>
+  <span class="summary"><strong>fix(payload): sync payload help, tips, and doc comment with the code</strong>
+    <span class="meta">hahwul/dalfox <span>#1592</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hahwul/dalfox/pull/1591" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hahwul.png?size=80"></span>
+  <span class="summary"><strong>test(waf): fail when a rules.toml entry uses an unknown waf_type</strong>
+    <span class="meta">hahwul/dalfox <span>#1591</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/hahwul/dalfox/pull/1590" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">H<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/hahwul.png?size=80"></span>
+  <span class="summary"><strong>ci: run CI when embedded data files or Cargo.lock change</strong>
+    <span class="meta">hahwul/dalfox <span>#1590</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-30">Oct 30, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/affaan-m/ECC/pull/3269" data-status="MERGED" data-web="0">
+  <span class="avatar" aria-hidden="true">A<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/affaan-m.png?size=80"></span>
+  <span class="summary"><strong>fix(skills): authorize laravel-security download on the model before signing a URL</strong>
+    <span class="meta">affaan-m/ECC <span>#3269</span> </span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-10-10">Oct 10, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a><a href="https://github.com/wevm/viem/pull/5127" data-status="MERGED" data-web="1">
+  <span class="avatar" aria-hidden="true">W<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://github.com/wevm.png?size=80"></span>
+  <span class="summary"><strong>docs: remove dead Gitcoin link and fix wagmi leftovers</strong>
+    <span class="meta">wevm/viem <span>#5127</span> <span class="tag">Web3</span></span>
+  </span>
+  <span class="badge"><svg><use href="#MERGED"/></svg>Merged</span>
+  <time datetime="2026-09-24">Sep 24, 2026</time>
+  <svg class="arrow"><use href="#out"/></svg>
+</a></main>
+<div id="empty" hidden>No matching pull requests.<button>Clear filters</button></div>
+</div>
+<footer>Excludes rhmatzeka/*, ruddypp/slb <a href="#top">Back to top ↑</a></footer>
+</div>
 <script>
-const buttons=[...document.querySelectorAll('button')], input=document.querySelector('input')
+const tabs=[...document.querySelectorAll('nav button')]
+const rows=[...document.querySelectorAll('main a')]
+const input=document.querySelector('input'), web=document.querySelector('#web')
 let status='ALL',webOnly=false
 function update(){
- let count=0
- for(const row of document.querySelectorAll("main a")){
-  row.hidden=(status!=='ALL' && row.dataset.status!==status) ||
-    (webOnly && row.dataset.web!=='1') || !row.textContent.toLowerCase().includes(input.value.trim().toLowerCase())
-  if(!row.hidden)count++
+ const query=input.value.trim().toLowerCase()
+ const totals={ALL:0,MERGED:0,OPEN:0,CLOSED:0}
+ for(const row of rows){
+  const matches=(!webOnly||row.dataset.web==='1')&&row.querySelector('.summary').textContent.toLowerCase().includes(query)
+  if(matches){totals.ALL++;totals[row.dataset.status]++}
+  row.hidden=!matches||(status!=='ALL'&&row.dataset.status!==status)
  }
- document.querySelector('p').textContent=count?count+' pull request'+(count===1?'':'s'):'No matches. Try another search or filter.'
+ for(const tab of tabs){
+  tab.setAttribute('aria-pressed',tab.dataset.filter===status)
+  tab.querySelector('small').textContent=totals[tab.dataset.filter]
+ }
+ web.setAttribute('aria-pressed',webOnly)
+ document.querySelector('#count').textContent=totals[status]
+ document.querySelector('#empty').hidden=!!totals[status]
 }
-for(const button of buttons)button.onclick=()=>{
- if(button.id==='web')webOnly=!webOnly
- else status=button.textContent.toUpperCase()
- for(const b of buttons)b.setAttribute('aria-pressed',b.id==='web'?webOnly:b.textContent.toUpperCase()===status)
- update()
-}
+for(const tab of tabs)tab.onclick=()=>{status=tab.dataset.filter;update()}
+web.onclick=()=>{webOnly=!webOnly;update()}
 input.oninput=update
+document.querySelector('#empty button').onclick=()=>{
+ input.value='';status='ALL';webOnly=false;update();input.focus()
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.target!==input){
+  e.preventDefault();input.focus()
+ }
+})
+for(const img of document.images){
+ img.onerror=()=>img.hidden=true
+ if(img.complete&&!img.naturalWidth)img.hidden=true
+}
 update()
-</script></html>
+
+// Paint the summit at low resolution so the exported file needs no artwork downloads.
+const ctx=document.querySelector('canvas').getContext('2d')
+let seed=87
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+function rect(x,y,w,h,color){
+ ctx.fillStyle=color;ctx.fillRect(Math.floor(x),Math.floor(y),w,h)
+}
+const sky=ctx.createLinearGradient(0,0,0,75)
+sky.addColorStop(0,'#8cc8ff');sky.addColorStop(.75,'#d3efff');sky.addColorStop(1,'#ffefd7')
+rect(0,0,400,100,sky)
+for(let i=-15;i<=15;i++){
+ const w=Math.round(Math.sqrt(233-i*i))
+ rect(257-w,35+i,2*w,1,i>7?'#ffbf65':'#ffda78')
+}
+function cloud(x,y,w){
+ for(let i=0;i<w;i++){
+  const h=Math.floor((Math.sin(i/w*Math.PI)**2)*(4+3*Math.sin(i*.25)+random()))
+  rect(x+i,y-h,1,1+h,'#ffffffdb')
+ }
+}
+cloud(186,34,43);cloud(225,42,30);cloud(363,21,45);cloud(267,25,19);cloud(331,38,36)
+function ridge(points,light,dark,snow){
+ let k=1
+ for(let x=points[0][0];x<400;x++){
+  if(x>points[k][0])k++
+  const [a,b]=points[k-1],[c,d]=points[k]
+  const top=Math.round(b+(d-b)*(x-a)/(c-a)+random()*1.8)
+  const face=d>b
+  rect(x,top,1,102-top,face?dark:light)
+  if(snow&&top<58){
+   const depth=Math.max(0,Math.round((58-top)*(.48+.26*Math.sin(x*.55)+random()*.24)))
+   rect(x,top,1,depth,face?'#b7d9fe':'#f8fcff')
+   for(let j=0;j<depth;j++){
+    if(random()>.45)rect(x-j,top+depth+j,1,2,face?dark:light)
+   }
+  }
+ }
+}
+ridge([[140,62],[181,46],[216,65],[239,48],[261,62],[283,42],[328,62],[365,35],[400,63]],'#9dc8f2','#77ace9',false)
+ridge([[165,89],[222,57],[251,68],[273,51],[282,55],[313,28],[321,34],[325,34],[346,54],[357,49],[379,65],[400,54]],'#5995de','#3365b5',true)
+ridge([[158,100],[214,80],[237,75],[254,79],[279,68],[307,75],[338,58],[355,66],[372,59],[400,76]],'#3773c7','#2859a6',false)
+function tree(x,y,h,color){
+ for(let i=0;i<h;i++){
+  const width=Math.floor(i*.19*(1+i%4*.18))
+  rect(x-width,y-h+i,width*2+1,1,color)
+ }
+ rect(x,y-2,1,5,color)
+}
+for(let layer=0;layer<2;layer++){
+ const shade=layer?'#102e5a':'#1b4786'
+ for(let x=136;x<400;x++){
+  const y=(layer?104-30*Math.pow((x-296)/110,2):90-21*Math.pow((x-292)/110,2)+Math.sin(x/12)*3)+Math.max(0,212-x)*.7
+  rect(x,y,1,105,shade)
+  if(random()<.36)tree(x,y,Math.round(3+random()*9),shade)
+ }
+}
+for(const [x,y,h] of [[370,93,19],[387,90,35],[397,94,24],[211,95,21],[227,98,14]])tree(x,y,h,'#102e5a')
+rect(313,12,1,18,'#203e63')
+for(let i=0;i<14;i++)rect(314+i,12+Math.sin(i/3)*1.3,1,7,'#f65332')
+for(const [x,y] of [[283,17],[290,14],[229,23]]){
+ rect(x,y,2,1,'#285381');rect(x+2,y+1,1,1,'#285381');rect(x+3,y,2,1,'#285381')
+}
+</script></body></html>
