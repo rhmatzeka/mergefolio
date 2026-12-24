@@ -16,14 +16,15 @@ button,a,input{touch-action:manipulation}
 svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{width:min(1120px,92%);margin:auto}
 header{background:white;border-bottom:1px solid var(--line)}
-header .wrap,.brand,.demo,.profile,.totals,.totals span,.toolbar,.search,nav,button,.badge,.meta,.heading,footer{display:flex;align-items:center}
+header .wrap,.brand,.portfolio,.demo,.profile,.totals,.totals span,.toolbar,.search,nav,button,.badge,.meta,.heading,footer{display:flex;align-items:center}
 header .wrap{height:74px;gap:24px}
 .brand{font-size:23px;letter-spacing:-1.2px;font-weight:750;margin-right:auto;gap:10px}
 .brand svg{width:35px;height:35px;color:white;background:var(--blue);padding:6px;border-radius:10px}
-.demo,.profile{font-size:14px;font-weight:600;gap:8px}
-.demo{color:var(--muted);border-right:1px solid var(--line);padding-right:24px}
-.demo svg:last-child{width:14px}
-.profile:hover,.demo:hover,footer a:hover{color:var(--blue)}
+.portfolio,.demo,.profile{font-size:14px;font-weight:600;gap:8px}
+.portfolio,.demo{color:var(--muted);white-space:nowrap;min-height:40px}
+.demo{border-right:1px solid var(--line);padding-right:24px}
+.portfolio svg:last-child,.demo svg:last-child{width:14px}
+.profile:hover,.portfolio:hover,.demo:hover,footer a:hover{color:var(--blue)}
 .avatar{position:relative;display:grid;place-items:center;width:40px;height:40px;background:#e4ecff;border-radius:12px;color:#2448a0;overflow:hidden;font-weight:700;box-shadow:0 0 0 1px #1726440d}
 .avatar img{opacity:0;background:white;position:absolute;width:100%;height:100%;object-fit:cover}
 .profile .avatar{width:32px;height:32px;border-radius:50%}
@@ -97,8 +98,8 @@ main a{grid-template-columns:36px minmax(0,1fr) 88px 92px;gap:12px;padding:16px}
 header .wrap{height:62px;gap:12px}
 .brand{font-size:19px;gap:7px}
 .brand svg,.profile .avatar{width:30px;height:30px}
-.profile .handle,.demo svg:last-child,kbd{display:none}
-.demo{font-size:12px;padding:0;border:0;gap:5px}
+.profile .handle,.portfolio svg:last-child,.demo svg:last-child,kbd{display:none}
+.portfolio,.demo{font-size:12px;padding:0;border:0;gap:5px}
 .hero{padding:22px 20px 149px;margin:18px 0 24px;border-radius:16px}
 canvas{inset:auto 0 0 auto;width:165%;height:149px}
 .hero:after{background:linear-gradient(#e7f3ff calc(100% - 149px),transparent calc(100% - 119px))}
@@ -126,11 +127,14 @@ main a{grid-template-columns:30px 1fr auto;gap:6px 10px;align-items:start;paddin
 .badge{grid-area:3/2;font-size:11px;padding:3px 7px}
 time{grid-area:3/3;font-size:11px;align-self:center}
 }
+@media(max-width:410px){.portfolio svg,.demo svg{display:none}header .wrap{gap:9px}}
+@media(max-width:350px){.brand{font-size:16px;gap:4px}.brand svg,.profile .avatar{width:26px;height:26px}}
 @media(max-width:375px){.updated{display:none}nav small{display:none}.totals{gap:7px}}
 </style>
 <body id="top">
 <svg style="display:none" aria-hidden="true">
 <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/></symbol>
 <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5"/></symbol>
 <symbol id="MERGED" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="15" r="3"/><path d="M6 8v8M6 8q1 7 9 7"/></symbol>
 <symbol id="OPEN" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="19" r="3"/><path d="M6 8v8M18 16V8q0-3-3-3h-3m3-3-3 3 3 3"/></symbol>
@@ -139,6 +143,7 @@ time{grid-area:3/3;font-size:11px;align-self:center}
 </svg>
 <header><div class="wrap">
 <a class="brand" href="#top"><svg><use href="#MERGED"/></svg>Mergefolio</a>
+<a class="portfolio" href="https://rahmateka.my.id/" target="_blank" rel="noopener noreferrer"><svg><use href="#briefcase"/></svg>Portfolio<svg><use href="#out"/></svg></a>
 <a class="demo" href="./slots.html"><svg><use href="#cube"/></svg>Web3 demo<svg><use href="#out"/></svg></a>
 <a class="profile" aria-label="GitHub profile for rhmatzeka" href="https://github.com/rhmatzeka"><span class="avatar" aria-hidden="true">GH<img alt="" referrerpolicy="no-referrer" src="https://github.com/rhmatzeka.png?size=80"></span><span class="handle">&#64;rhmatzeka</span></a>
 </div></header>
