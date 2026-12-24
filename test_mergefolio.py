@@ -42,3 +42,8 @@ class Tests(TestCase):
         self.assertIn('href="./slots.html"', html)
         self.assertNotIn("@@", html)
         self.assertNotIn('href="./slots.html"', m.report("user", [], 100, set(), []))
+
+    def test_portfolio(self):
+        url = 'href="https://rahmateka.my.id/"'
+        self.assertIn(url, m.report("rhmatzeka", [], 100, set(), []))
+        self.assertNotIn(url, m.report("user", [], 100, set(), [], demo=True))
